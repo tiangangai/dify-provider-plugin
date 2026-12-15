@@ -1,6 +1,6 @@
 # Privacy Policy — Tiangang AI Dify Plugin
 
-**Last updated: 2026-10-07**
+**Last updated: 2026-12-15**
 
 ## What this plugin does
 
@@ -35,7 +35,7 @@ These are the only external endpoints the plugin communicates with.
 
 ## Vision / Multimodal models
 
-Models with vision capability (kimi-k3, kimi-k2.6, kimi-k2.7-code, deepseek-v4.1-flash, qwen3.7-max, qwen3.7-plus, qwen3.8-max, qwen3.8-27b, glm-5.3-flash) accept user-uploaded images as part of the chat message. These images are forwarded to Tiangang's API as base64 or URL data, exactly as Dify provides them. The plugin does not modify, compress, or store them.
+Models with vision capability (kimi-k3, kimi-k3.1-pro, kimi-k3.1-pro-highspeed, kimi-k2.6, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, qwen4-max, qwen3.7-max, qwen3.7-plus, qwen3.8-max, qwen3.8-27b, glm-5.4, glm-5.3-flash) accept user-uploaded images as part of the chat message. These images are forwarded to Tiangang's API as base64 or URL data, exactly as Dify provides them. The plugin does not modify, compress, or store them.
 
 ## Contact
 

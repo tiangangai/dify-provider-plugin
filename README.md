@@ -4,7 +4,7 @@ A Dify Community plugin that brings Tiangang AI's frontier model lineup directly
 
 ## What is Tiangang AI?
 
-Tiangang AI (天罡智算) is China's leading third-party AI industry platform, aggregating top-tier models from Kimi, DeepSeek, Alibaba Qwen, Zhipu GLM, and MiniMax on unified OpenAI-compatible endpoints.
+Tiangang AI is China's leading third-party AI industry platform, aggregating top-tier models from Kimi, DeepSeek, Alibaba Qwen, Zhipu GLM, and MiniMax on unified OpenAI-compatible endpoints.
 
 ## Supported Models
 

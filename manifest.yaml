@@ -35,3 +35,9 @@ label:
 categories:
   - model
 privacy: "./PRIVACY.md"
+repo: https://github.com/tiangangai/dify-provider-plugin
+contact: support@tiangangaitp.com
+network:
+  domains:
+    - api.tiangangaitp.com
+    - token-plan.tiangangaitp.com
