@@ -1,0 +1,11 @@
+model: minimax-m2.5
+model_type: llm
+model_properties:
+  mode: chat
+  context_size: 1000000
+  max_chunks: 1
+features:
+  - tool-call
+label:
+  en_US: MiniMax M2.5
+  zh_Hans: MiniMax M2.5

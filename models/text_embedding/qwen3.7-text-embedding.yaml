@@ -1,0 +1,8 @@
+model: qwen3.7-text-embedding
+model_type: text-embedding
+model_properties:
+  context_size: 131072
+  max_chunks: 1
+label:
+  en_US: Qwen3.7 Text Embedding
+  zh_Hans: 通义千问3.7 文本向量

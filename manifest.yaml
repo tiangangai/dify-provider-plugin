@@ -1,0 +1,37 @@
+version: "0.1.0"
+type: plugin
+name: tiangang-ai
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.0.0"
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: true
+      llm: true
+      text_embedding: true
+      rerank: true
+plugins:
+  models:
+    - provider/tiangang.yaml
+created_at: "2026-10-08T00:00:00Z"
+author: tiangangai
+author_email: support@tiangangaitp.com
+description:
+  en_US: Tiangang AI — China's leading third-party AI industry platform. Access 20+ frontier LLMs (Kimi, DeepSeek, Qwen, GLM, MiniMax), plus Embedding and Rerank models, all pre-configured for Dify.
+  zh_Hans: 天罡智算 — 国内领先的开放第三方 AI 产业生态市场。预置 20+ 前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax）及 Embedding、Rerank 能力，开箱即用。
+icon: icon.png
+label:
+  en_US: Tiangang AI
+  zh_Hans: 天罡智算
+categories:
+  - model
+privacy: "./PRIVACY.md"

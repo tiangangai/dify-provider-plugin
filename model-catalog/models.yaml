@@ -1,0 +1,288 @@
+version: 1
+updated_at: "2026-12-13"
+
+# Source of truth for Tiangang MaaS models exposed by our integrations.
+# Keep this file in sync with the plugin model declarations; the test suite
+# fails when the two drift apart.
+endpoints:
+  token-api: "https://api.tiangangaitp.com/v1"
+  token-plan: "https://token-plan.tiangangaitp.com/v1"
+
+models:
+  # Kimi
+  - id: kimi-k3
+    type: llm
+    label:
+      en_US: Kimi K3
+      zh_Hans: Kimi K3
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: kimi-k3.1-pro
+    type: llm
+    label:
+      en_US: Kimi K3.1 Pro
+      zh_Hans: Kimi K3.1 Pro
+    context_size: 1048576
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+    source: "https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart"
+
+  - id: kimi-k3.1-pro-highspeed
+    type: llm
+    label:
+      en_US: Kimi K3.1 Pro Highspeed
+      zh_Hans: Kimi K3.1 Pro Highspeed
+    context_size: 1048576
+    features: [tool-call, vision]
+    endpoints: [token-api]
+    status: active
+    verified_at: "2026-12-10"
+    source: "https://www.kimi.com/code/docs/kimi-code/models"
+
+  - id: kimi-k2.6
+    type: llm
+    label:
+      en_US: Kimi K2.6
+      zh_Hans: Kimi K2.6
+    context_size: 256000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  # DeepSeek
+  - id: deepseek-v4-pro
+    type: llm
+    label:
+      en_US: DeepSeek V4 Pro
+      zh_Hans: DeepSeek V4 Pro
+    context_size: 1000000
+    features: [tool-call]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: deepseek-v4-pro-0813
+    type: llm
+    label:
+      en_US: DeepSeek V4 Pro 0813
+      zh_Hans: DeepSeek V4 Pro 0813
+    context_size: 1000000
+    features: [tool-call]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: deepseek-v4-flash
+    type: llm
+    label:
+      en_US: DeepSeek V4 Flash
+      zh_Hans: DeepSeek V4 Flash
+    context_size: 1000000
+    features: [tool-call]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: deepseek-v4-flash-0731
+    type: llm
+    label:
+      en_US: DeepSeek V4 Flash 0731
+      zh_Hans: DeepSeek V4 Flash 0731
+    context_size: 1000000
+    features: [tool-call]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: deepseek-v4.1-flash
+    type: llm
+    label:
+      en_US: DeepSeek V4.1 Flash
+      zh_Hans: DeepSeek V4.1 Flash
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: deepseek-v4.1-flash-1017
+    type: llm
+    label:
+      en_US: DeepSeek V4.1 Flash 1017
+      zh_Hans: DeepSeek V4.1 Flash 1017
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+    source: "https://api-docs.deepseek.com/quick_start/pricing/"
+
+  # Qwen
+  - id: qwen4-max
+    type: llm
+    label:
+      en_US: Qwen4 Max
+      zh_Hans: 通义千问4 Max
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api]
+    status: active
+    verified_at: "2026-12-10"
+    source: "https://help.aliyun.com/zh/model-studio/qwen4-max"
+    notes: "Vision requires images of at least a few hundred pixels; tiny images are rejected."
+
+  - id: qwen3.8-max
+    type: llm
+    label:
+      en_US: Qwen3.8 Max
+      zh_Hans: 通义千问3.8 Max
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: qwen3.8-27b
+    type: llm
+    label:
+      en_US: Qwen3.8 27B
+      zh_Hans: 通义千问3.8 27B
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: qwen3.7-max
+    type: llm
+    label:
+      en_US: Qwen3.7 Max
+      zh_Hans: 通义千问3.7 Max
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: qwen3.7-plus
+    type: llm
+    label:
+      en_US: Qwen3.7 Plus
+      zh_Hans: 通义千问3.7 Plus
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  # GLM
+  - id: glm-5.4
+    type: llm
+    label:
+      en_US: GLM 5.4
+      zh_Hans: GLM 5.4
+    context_size: 1048576
+    features: [tool-call, vision]
+    endpoints: [token-api]
+    status: active
+    verified_at: "2026-12-10"
+    source: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4"
+
+  - id: glm-5.3
+    type: llm
+    label:
+      en_US: GLM 5.3
+      zh_Hans: GLM 5.3
+    context_size: 1000000
+    features: [tool-call]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: glm-5.3-flash
+    type: llm
+    label:
+      en_US: GLM 5.3 Flash
+      zh_Hans: GLM 5.3 Flash
+    context_size: 1000000
+    features: [tool-call, vision]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  - id: glm-5.2
+    type: llm
+    label:
+      en_US: GLM 5.2
+      zh_Hans: GLM 5.2
+    context_size: 1000000
+    features: [tool-call]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  # MiniMax
+  - id: minimax-m2.5
+    type: llm
+    label:
+      en_US: MiniMax M2.5
+      zh_Hans: MiniMax M2.5
+    context_size: 1000000
+    features: [tool-call]
+    endpoints: [token-api, token-plan]
+    status: active
+    verified_at: "2026-12-10"
+
+  # Embedding / Rerank
+  - id: qwen3.7-text-embedding
+    type: text-embedding
+    label:
+      en_US: Qwen3.7 Text Embedding
+      zh_Hans: 通义千问3.7 文本向量
+    context_size: 131072
+    features: []
+    endpoints: [token-api]
+    status: active
+    verified_at: "2026-12-10"
+    source: "https://help.aliyun.com/zh/model-studio/qwen3-7-text-embedding"
+
+  - id: qwen3-rerank
+    type: rerank
+    label:
+      en_US: Qwen3 Rerank
+      zh_Hans: 通义千问 Rerank
+    context_size: 30000
+    features: []
+    endpoints: [token-api]
+    status: active
+    verified_at: "2026-12-10"
+    source: "https://help.aliyun.com/zh/model-studio/qwen3-rerank"
+
+# Live IDs that are intentionally not exposed as plugin models.
+# exact `id` matches take precedence; `prefix` matches any ID starting with it.
+ignored:
+  - id: kimi-k2.7-code
+    category: llm-unavailable
+    reason: "Listed in /v1/models but chat completions return 404 'model or provider not exist' (verified 2026-12-10). Removed from the plugin."
+  - id: MiniMax-H3
+    category: video
+    reason: "Video generation model; not an LLM, embedding or rerank model."
+  - prefix: breeze-tts-
+    category: tts
+    reason: "Text-to-speech models."
+  - prefix: doubao-seedance-
+    category: video
+    reason: "Video generation models."
+  - prefix: doubao-seedream-
+    category: image
+    reason: "Image generation models."
+  - prefix: wan3.0-video
+    category: video
+    reason: "Video generation models."

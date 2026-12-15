@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Build artifacts
+dist/
+packages/
+*.difypkg
+
+# Secrets and local configuration
+.env
+.env.*
+
+# Editors
+.idea/
+.vscode/
+
+# Local-only material (internal notes, drafts, old artifacts)
+_local/

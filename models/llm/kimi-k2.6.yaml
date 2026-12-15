@@ -1,0 +1,12 @@
+model: kimi-k2.6
+model_type: llm
+model_properties:
+  mode: chat
+  context_size: 256000
+  max_chunks: 1
+features:
+  - tool-call
+  - vision
+label:
+  en_US: Kimi K2.6
+  zh_Hans: Kimi K2.6
