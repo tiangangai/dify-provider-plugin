@@ -64,6 +64,10 @@ Upstream model provider          Tiangang AI platform              This plugin /
 | GLM | Zhipu AI | glm-5.3, glm-5.3-flash, glm-5.2 | Tiangang API |
 | MiniMax | MiniMax | minimax-m2.5 | Tiangang API |
 
+Token Plan currently serves only `glm-5.3`, `minimax-m2.5`, `kimi-k3.1-pro`,
+`deepseek-v4.1-flash-1017` and `qwen3.8-27b`; all other listed models are
+available through Token API only.
+
 ## Open-weight models in v0.1.0
 
 All model IDs in v0.1.0 have publicly downloadable weights from the upstream

@@ -14,7 +14,7 @@ import zlib
 
 import yaml
 
-from helpers import EXPECTED_LLM, PLUGIN_DIR
+from helpers import EXPECTED_LLM, EXPECTED_TOKEN_PLAN, PLUGIN_DIR
 
 import requests  # noqa: E402  (must be imported after the Dify SDK helper)
 
@@ -75,7 +75,8 @@ class TestLiveContract(unittest.TestCase):
         self.assertEqual(missing, [], f"missing on Token API: {missing}")
 
     def test_api03_predefined_llms_on_token_plan(self):
-        missing = sorted(EXPECTED_LLM - self.plan_models)
+        self.assertTrue(EXPECTED_TOKEN_PLAN <= EXPECTED_LLM)
+        missing = sorted(EXPECTED_TOKEN_PLAN - self.plan_models)
         self.assertEqual(missing, [], f"missing on Token Plan: {missing}")
 
     def test_api04_report_model_drift(self):
@@ -187,13 +188,15 @@ class TestLiveInference(_InferenceBase):
 
     @unittest.skipUnless(PLAN_KEY, "TIANGANG_TOKEN_PLAN_KEY not set")
     def test_lv07_token_plan_chat(self):
-        response = post(
-            "chat/completions",
-            {"model": DEFAULT_MODEL, "messages": [{"role": "user", "content": "Reply with: ok"}], "max_tokens": 8},
-            key=PLAN_KEY,
-            base=PLAN_BASE,
-        )
-        self.assertEqual(response.status_code, 200, response.text[:400])
+        for model in sorted(EXPECTED_TOKEN_PLAN):
+            with self.subTest(model=model):
+                response = post(
+                    "chat/completions",
+                    {"model": model, "messages": [{"role": "user", "content": "Reply with: ok"}], "max_tokens": 8},
+                    key=PLAN_KEY,
+                    base=PLAN_BASE,
+                )
+                self.assertEqual(response.status_code, 200, response.text[:400])
 
     @unittest.skipUnless(os.environ.get("TIANGANG_VISION_TEST") == "1", "vision test disabled")
     def test_lv08_vision(self):

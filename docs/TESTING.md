@@ -92,7 +92,7 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 |---|---|---|
 | API-01 | 两端点 `/v1/models` 可访问 | HTTP 200，JSON 含 `data[]` |
 | API-02 | 14 个预置 LLM 在 Token API 存在 | 全部命中 |
-| API-03 | 14 个预置 LLM 在 Token Plan 存在 | 全部命中 |
+| API-03 | Token Plan 支持的 5 个模型在 Token Plan 存在 | 全部命中（glm-5.3、minimax-m2.5、kimi-k3.1-pro、deepseek-v4.1-flash-1017、qwen3.8-27b） |
 | API-04 | 新模型漂移报告 | 输出线上新增且不在目录 / ignored 列表中的模型 |
 
 ### D. 线上推理（需要 Key，默认最小成本）
@@ -131,7 +131,7 @@ python3 scripts/validate_model_catalog.py
 # Catalog OK: 14 models (14 llm), 14 ignored entries
 
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests
-# Ran 50 tests — OK (skipped=13，网络/实时/预构建包相关用例按环境跳过)
+# Ran 51 tests — OK (skipped=13，网络/实时/预构建包相关用例按环境跳过)
 
 python3 ../toolkit/validator/validate-difypkg.py \
   dist/tiangang-ai-0.1.0.difypkg --toolkit-dir ../toolkit \
@@ -140,17 +140,18 @@ python3 ../toolkit/validator/validate-difypkg.py \
 # Blocking failures: 0
 ```
 
-打包产物（`dist/tiangang-ai-0.1.0.difypkg`）：28 个文件，约 23.9 KB，含 14 个模型 yaml + `_position.yaml`，不含 Embedding / Rerank，也不含缓存、虚拟环境或密钥。
+打包产物（`dist/tiangang-ai-0.1.0.difypkg`）：28 个文件，约 24.3 KB，含 14 个模型 yaml + `_position.yaml`，不含 Embedding / Rerank，也不含缓存、虚拟环境或密钥。
 
 ### 上游 live API 回归（2026-12-15）
 
 ```bash
-TIANGANG_API_KEY=<Token API key> TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1 \
+TIANGANG_API_KEY=<Token API key> TIANGANG_TOKEN_PLAN_KEY=<Token Plan key> \
+TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1 \
   python -m unittest discover -s tests -p "test_live_api.py" -v
-# Ran 13 tests — OK (skipped=1，缺少 TIANGANG_TOKEN_PLAN_KEY)
+# Ran 13 tests — OK
 ```
 
-结果：Token API / Token Plan 契约、14 个模型可达性、非流式与流式 chat、工具调用、参数透传、非法 Key/模型、视觉输入均通过；Token Plan 推理用例因未提供独立 Key 跳过。线上新增的 `MiniMax-M4` 不在当前确认清单中，未收录。
+结果：Token API / Token Plan 契约、14 个模型可达性、非流式与流式 chat、工具调用、参数透传、非法 Key/模型、视觉输入均通过；Token Plan 5 个模型均通过 chat 契约测试。线上新增的 `MiniMax-M4` 不在当前确认清单中，未收录。
 
 ### Dify Community 1.20.0 端到端实测（2026-12-15）
 
@@ -163,11 +164,12 @@ TIANGANG_API_KEY=<Token API key> TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1
 - 视觉：`kimi-k3` 上传红色圆形测试图后回答 `Red`；
 - Agent 工具调用：`kimi-k3.1-pro` + 内置 `Current Time` 工具，成功调用并返回当前时间；
 - 问题与修复：首次 Dify Agent 测试中预定义模型没有把 `function_calling_type` 标记传给 OAICompat 基类，导致不发送 `tools`；已在 `models/llm/llm.py` 从模型 `features` 自动补齐 `function_calling_type` / `vision_support`，并增加单元测试，重新打包后在 Dify 1.20.0 回归通过。
+- Token Plan：另外配置了一个 Token Plan 凭证（Base URL 为 `https://token-plan.tiangangaitp.com/v1`）并设为默认；`glm-5.3`、`minimax-m2.5`、`kimi-k3.1-pro`、`deepseek-v4.1-flash-1017`、`qwen3.8-27b` 五个模型在 Chatbot Web App 中均正常回答。Token Plan API 对另外 9 个模型返回 401 `not included in your Token Plan subscription`；测试后已将默认凭证恢复为 Token API。
 
-Dify Cloud 未测试；Token Plan 端点推理未测试（无独立 Token Plan Key）；自定义模型路径未做端到端测试。
+Dify Cloud 未测试；自定义模型路径未做端到端测试。
 
 ### 已知限制
 
 - Dify Cloud 未测试；2026-12-10 的 Dify 1.17.1 记录对应旧的 22 模型版本，已被本次 14 模型版本的 Dify 1.20.0 结果取代。
-- Token Plan 端点测试需要单独的 `TIANGANG_TOKEN_PLAN_KEY`，当前未执行。
+- Token Plan 目前仅支持 5 个模型（三个套餐档位相同）；其余模型使用 Token API。模型目录的 `endpoints` 已按此标注。
 - Dify 中的自定义模型路径尚未做端到端验证。

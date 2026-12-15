@@ -51,6 +51,14 @@ EXPECTED_VISION = {
     "glm-5.3-flash",
 }
 
+EXPECTED_TOKEN_PLAN = {
+    "kimi-k3.1-pro",
+    "deepseek-v4.1-flash-1017",
+    "qwen3.8-27b",
+    "glm-5.3",
+    "minimax-m2.5",
+}
+
 FORBIDDEN_PACKAGE_PATTERNS = (
     "__pycache__",
     ".pyc",

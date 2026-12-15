@@ -12,22 +12,22 @@
 
 ### 开放权重的大语言模型（14 款）
 
-| Model ID | 上下文 | Vision | Function Calling |
-|---|---|---|---|
-| kimi-k3 | 1M | ✅ | ✅ |
-| kimi-k3.1-pro | 1M | ✅ | ✅ |
-| kimi-k2.6 | 256K | ✅ | ✅ |
-| deepseek-v4-pro | 1M | — | ✅ |
-| deepseek-v4-pro-0813 | 1M | — | ✅ |
-| deepseek-v4-flash | 1M | — | ✅ |
-| deepseek-v4-flash-0731 | 1M | — | ✅ |
-| deepseek-v4.1-flash | 1M | ✅ | ✅ |
-| deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ |
-| qwen3.8-27b | 1M | ✅ | ✅ |
-| glm-5.3 | 1M | — | ✅ |
-| glm-5.3-flash | 1M | ✅ | ✅ |
-| glm-5.2 | 1M | — | ✅ |
-| minimax-m2.5 | 1M | — | ✅ |
+| Model ID | 上下文 | Vision | Function Calling | Token Plan |
+|---|---|---|---|---|
+| kimi-k3 | 1M | ✅ | ✅ | — |
+| kimi-k3.1-pro | 1M | ✅ | ✅ | ✅ |
+| kimi-k2.6 | 256K | ✅ | ✅ | — |
+| deepseek-v4-pro | 1M | — | ✅ | — |
+| deepseek-v4-pro-0813 | 1M | — | ✅ | — |
+| deepseek-v4-flash | 1M | — | ✅ | — |
+| deepseek-v4-flash-0731 | 1M | — | ✅ | — |
+| deepseek-v4.1-flash | 1M | ✅ | ✅ | — |
+| deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ | ✅ |
+| qwen3.8-27b | 1M | ✅ | ✅ | ✅ |
+| glm-5.3 | 1M | — | ✅ | ✅ |
+| glm-5.3-flash | 1M | ✅ | ✅ | — |
+| glm-5.2 | 1M | — | ✅ | — |
+| minimax-m2.5 | 1M | — | ✅ | ✅ |
 
 ## API 端点
 
@@ -37,6 +37,9 @@
 |---|---|
 | **Token API**（按量计费） | `https://api.tiangangaitp.com/v1` |
 | **Token Plan**（套餐订阅） | `https://token-plan.tiangangaitp.com/v1` |
+
+Token Plan 目前仅支持：`kimi-k3.1-pro`、`deepseek-v4.1-flash-1017`、`qwen3.8-27b`、`glm-5.3`、`minimax-m2.5`。
+其余列出的模型仅可通过 Token API 使用。
 
 ## 配置步骤
 

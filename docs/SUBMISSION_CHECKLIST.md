@@ -91,12 +91,12 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
 | Check | Result |
 |---|---|
 | Official `validate-difypkg.py` (dify-marketplace-toolkit) | 0 blocking failures; 4 warning categories explained in PR body |
-| `TIANGANG_SKIP_NETWORK=1 python -m unittest discover -s tests` | 50 tests OK, 13 skipped (live API / prebuilt package) |
-| Live Tiangang API tests (`TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1`) | 13 tests OK, 1 skipped (Token Plan key); all 14 models smoke-tested |
-| Dify Community 1.20.0 end-to-end | install, credentials, 14 models, chat, vision, Agent tool call passed |
+| `TIANGANG_SKIP_NETWORK=1 python -m unittest discover -s tests` | 51 tests OK, 13 skipped (live API / prebuilt package) |
+| Live Tiangang API tests (`TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1`, both keys) | 13 tests OK; all 14 models smoke-tested; 5 Token Plan models tested |
+| Dify Community 1.20.0 end-to-end | install, credentials, 14 models, chat, vision, Agent tool call, Token Plan 5 models passed |
 | Governance tag check | tags in controlled vocabulary |
 | Governance packaging rules | 0 blocking, 0 warning |
-| Package contents | 28 files, 23.9 KB, no venv/caches/secrets/binaries |
+| Package contents | 28 files, 24.3 KB, no venv/caches/secrets/binaries |
 
 > Note: `validate-difypkg.py` is local-only; CI on the PR will additionally run
 > PR-template checks, Marketplace duplicate-version checks, and install/upload
@@ -135,6 +135,7 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
 | Token Plan model list | https://www.tiangangaitp.com/activity/token-plan | Official site |
 | API/model docs hub | https://docs.tiangangaitp.com/market/ | Official docs |
 | Published models (v0.1.0) | 14 open-weight LLMs (see README and MODEL_LICENSES.md) | Product owner confirmation, 2026-12-15 |
+| Token Plan models | `glm-5.3`, `minimax-m2.5`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-1017`, `qwen3.8-27b` | Token Plan page (all tiers) and live Token Plan key tests, 2026-12-15 |
 | Excluded from v0.1.0 | `kimi-k3.1-pro-highspeed`, `qwen4-max`, `qwen3.8-max`, `qwen3.7-max`, `qwen3.7-plus`, `qwen3.7-text-embedding`, `qwen3-rerank`, `glm-5.4` | Closed-source/not in the confirmed open-weight list, 2026-12-15 |
 
 Note: the legal entity and catalog links were verified against public records on

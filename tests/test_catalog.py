@@ -7,6 +7,7 @@ from pathlib import Path
 import yaml
 
 from helpers import (
+    EXPECTED_TOKEN_PLAN,
     LLM_DIR,
     PLUGIN_DIR,
     load_model_docs,
@@ -76,6 +77,14 @@ class TestModelCatalog(unittest.TestCase):
         for name, url in self.catalog["endpoints"].items():
             with self.subTest(endpoint=name):
                 self.assertTrue(url.startswith("https://"), url)
+
+    def test_catalog_token_plan_model_set(self):
+        plan_ids = {
+            model["id"]
+            for model in self.active_models
+            if "token-plan" in model.get("endpoints", [])
+        }
+        self.assertEqual(plan_ids, EXPECTED_TOKEN_PLAN)
 
 
 if __name__ == "__main__":

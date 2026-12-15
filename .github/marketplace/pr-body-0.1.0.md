@@ -35,7 +35,9 @@ Plan subscription). The 14 models then appear in chat, agent and workflow model
 pickers. Capabilities (tool calls, vision, context size) are declared per model
 and were verified with live API calls rather than copied from marketing pages. A
 customizable-model path lets users add model IDs released after this version
-without waiting for a plugin update.
+without waiting for a plugin update. All 14 models are available through Token
+API; Token Plan currently serves only `glm-5.3`, `minimax-m2.5`, `kimi-k3.1-pro`,
+`deepseek-v4.1-flash-1017` and `qwen3.8-27b`.
 
 ## Third-party models: source availability and authorization
 
@@ -155,7 +157,7 @@ Plugin test suite (static, unit and catalog consistency, Python 3.12):
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests
 ```
 
-Result: 50 tests, OK (13 skipped; skipped cases require a live API key, Token
+Result: 51 tests, OK (13 skipped; skipped cases require a live API key, Token
 Plan key, network, or a prebuilt package).
 
 ## Reviewer notes
@@ -167,16 +169,23 @@ succeeded, 14 predefined LLM models loaded (with no Embedding/Rerank entries),
 chat via the web app worked (DeepSeek V4.1 Flash and Kimi K3), vision worked
 (Kimi K3 with an uploaded image), and Agent function calling worked (Kimi K3.1
 Pro with the built-in Current Time tool; the tool was invoked and returned the
-current time). Dify Cloud was not exercised because the plugin is not published
-yet. If a Cloud check is required before approval, please say so and I will run
-it and report back.
+current time). A Token Plan credential was also configured with the Token Plan
+base URL, and all five Token Plan models replied correctly through the web app.
+Dify Cloud was not exercised because the plugin is not published yet. If a Cloud
+check is required before approval, please say so and I will run it and report
+back.
 
 **Live API validation.** With a Tiangang Token API key, the live test module
-passed against the upstream endpoints: the 14 catalog models are present on both
-Token API and Token Plan; chat and streaming worked; tool calling, vision and
-parameter forwarding worked; invalid-key/model handling worked; and a per-model
-smoke test passed for all 14 models. Token Plan inference was skipped because no
-Token Plan key was available.
+passed against the upstream endpoints: all 14 catalog models are present; chat
+and streaming worked; tool calling, vision and parameter forwarding worked;
+invalid-key/model handling worked; and a per-model smoke test passed for all 14
+models. With a Token Plan key, the five models that Token Plan serves
+(`glm-5.3`, `minimax-m2.5`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-1017`,
+`qwen3.8-27b`) passed the plan chat checks; the other nine catalog models
+returned 401 "not included in your Token Plan subscription". The public Token
+Plan `/v1/models` list is broader than a subscription's entitlements, so the
+model catalog follows the published Token Plan model list and marks only those
+five for `token-plan`.
 
 **`sensitive_capabilities` / `python_safety` warnings.** The flagged
 `requests.post` sites are the two credential-validation calls in

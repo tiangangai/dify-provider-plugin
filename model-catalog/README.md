@@ -34,6 +34,11 @@ model-catalog/
 | `source` | Optional vendor documentation URL |
 | `notes` | Optional caveats (for example, minimum image size) |
 
+The public Token Plan `/v1/models` endpoint is not subscription-scoped: it
+returns models that any Token Plan tier may serve. `endpoints` in this catalog
+follows the product's published Token Plan model list, so only the five models
+currently offered by Token Plan are marked with `token-plan`.
+
 ## Adding a model
 
 1. Verify with real API calls: basic chat, `tool_calls`, and vision when claimed.

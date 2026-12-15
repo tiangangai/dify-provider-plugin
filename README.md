@@ -12,22 +12,22 @@ Only models with publicly available weights are included in this plugin.
 
 ### Open-Weight Large Language Models (14)
 
-| Model ID | Context | Vision | Function Calling |
-|---|---|---|---|
-| kimi-k3 | 1M | ✅ | ✅ |
-| kimi-k3.1-pro | 1M | ✅ | ✅ |
-| kimi-k2.6 | 256K | ✅ | ✅ |
-| deepseek-v4-pro | 1M | — | ✅ |
-| deepseek-v4-pro-0813 | 1M | — | ✅ |
-| deepseek-v4-flash | 1M | — | ✅ |
-| deepseek-v4-flash-0731 | 1M | — | ✅ |
-| deepseek-v4.1-flash | 1M | ✅ | ✅ |
-| deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ |
-| qwen3.8-27b | 1M | ✅ | ✅ |
-| glm-5.3 | 1M | — | ✅ |
-| glm-5.3-flash | 1M | ✅ | ✅ |
-| glm-5.2 | 1M | — | ✅ |
-| minimax-m2.5 | 1M | — | ✅ |
+| Model ID | Context | Vision | Function Calling | Token Plan |
+|---|---|---|---|---|
+| kimi-k3 | 1M | ✅ | ✅ | — |
+| kimi-k3.1-pro | 1M | ✅ | ✅ | ✅ |
+| kimi-k2.6 | 256K | ✅ | ✅ | — |
+| deepseek-v4-pro | 1M | — | ✅ | — |
+| deepseek-v4-pro-0813 | 1M | — | ✅ | — |
+| deepseek-v4-flash | 1M | — | ✅ | — |
+| deepseek-v4-flash-0731 | 1M | — | ✅ | — |
+| deepseek-v4.1-flash | 1M | ✅ | ✅ | — |
+| deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ | ✅ |
+| qwen3.8-27b | 1M | ✅ | ✅ | ✅ |
+| glm-5.3 | 1M | — | ✅ | ✅ |
+| glm-5.3-flash | 1M | ✅ | ✅ | — |
+| glm-5.2 | 1M | — | ✅ | — |
+| minimax-m2.5 | 1M | — | ✅ | ✅ |
 
 ## API Endpoints
 
@@ -37,6 +37,9 @@ Tiangang AI offers two products — choose the one you subscribed to:
 |---|---|
 | **Token API** (pay-per-call) | `https://api.tiangangaitp.com/v1` |
 | **Token Plan** (subscription) | `https://token-plan.tiangangaitp.com/v1` |
+
+Token Plan currently supports only: `kimi-k3.1-pro`, `deepseek-v4.1-flash-1017`, `qwen3.8-27b`, `glm-5.3` and `minimax-m2.5`.
+All other listed models are available through Token API only.
 
 ## Configuration
 

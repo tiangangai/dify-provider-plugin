@@ -14,7 +14,9 @@ curl -s https://token-plan.tiangangaitp.com/v1/models | python3 -m json.tool
 注意：
 
 - Token Plan 是 Token API 的子集，部分模型可能只在 Token API 提供；以模型目录的
-  `endpoints` 字段为准。
+  `endpoints` 字段为准。Token Plan 的公开 `/v1/models` 列表不是订阅范围，
+  实际订阅只支持已发布的 5 款模型（glm-5.3、minimax-m2.5、kimi-k3.1-pro、
+  deepseek-v4.1-flash-1017、qwen3.8-27b），不要仅凭该接口判断可用性。
 - v0.1.0 只上架 LLM 模型，且只收录产品负责人确认**开放权重**的模型。闭源模型、
   未确认权重的模型不要收录。
 - 视频、图片、语音模型（Seedance、Seedream、WAN、TTS 等）不属于本插件支持的

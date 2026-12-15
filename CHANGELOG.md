@@ -14,6 +14,9 @@ Initial release.
   closed-source models are not listed.
 - Predefined models expose their declared tool-calling and vision capabilities
   to Dify's OpenAI-compatible model base class.
+- All 14 models are available via Token API; Token Plan currently serves five
+  of them (glm-5.3, minimax-m2.5, kimi-k3.1-pro, deepseek-v4.1-flash-1017,
+  qwen3.8-27b). Other models require Token API.
 - Token API and Token Plan endpoints.
 - Custom model IDs for models released after this version.
 - Credential validation against `qwen3.8-27b` with `minimax-m2.5` fallback.

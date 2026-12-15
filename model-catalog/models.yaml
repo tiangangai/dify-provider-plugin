@@ -6,6 +6,9 @@ updated_at: "2026-12-15"
 # fails when the two drift apart.
 # v0.1.0 publishes only the 14 models confirmed by the product owner as
 # open-weight (publicly downloadable weights). Do not add closed-source models.
+# Token Plan currently serves only five of them; the public Token Plan
+# /models list is not subscription-scoped, so endpoint availability here
+# follows the published Token Plan model list.
 endpoints:
   token-api: "https://api.tiangangaitp.com/v1"
   token-plan: "https://token-plan.tiangangaitp.com/v1"
@@ -19,7 +22,7 @@ models:
       zh_Hans: Kimi K3
     context_size: 1000000
     features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -42,7 +45,7 @@ models:
       zh_Hans: Kimi K2.6
     context_size: 256000
     features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -54,7 +57,7 @@ models:
       zh_Hans: DeepSeek V4 Pro
     context_size: 1000000
     features: [tool-call]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -65,7 +68,7 @@ models:
       zh_Hans: DeepSeek V4 Pro 0813
     context_size: 1000000
     features: [tool-call]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -76,7 +79,7 @@ models:
       zh_Hans: DeepSeek V4 Flash
     context_size: 1000000
     features: [tool-call]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -87,7 +90,7 @@ models:
       zh_Hans: DeepSeek V4 Flash 0731
     context_size: 1000000
     features: [tool-call]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -98,7 +101,7 @@ models:
       zh_Hans: DeepSeek V4.1 Flash
     context_size: 1000000
     features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -145,7 +148,7 @@ models:
       zh_Hans: GLM 5.3 Flash
     context_size: 1000000
     features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -156,7 +159,7 @@ models:
       zh_Hans: GLM 5.2
     context_size: 1000000
     features: [tool-call]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 

@@ -63,7 +63,11 @@ def build_report(data: dict, api_models: set[str], plan_models: set[str]) -> tup
         for model in active_models
         if "token-plan" in model.get("endpoints", []) and model["id"] not in plan_models
     }
-    unexpected_plan = {
+    # The public Token Plan /models list is not subscription-scoped: it returns
+    # every model that any Token Plan tier may serve, while a given subscription
+    # is limited to its published model list. Keep this as information rather
+    # than drift so endpoint declarations can follow the published plan list.
+    plan_list_extra = {
         model["id"]
         for model in active_models
         if "token-plan" not in model.get("endpoints", []) and model["id"] in plan_models
@@ -75,7 +79,7 @@ def build_report(data: dict, api_models: set[str], plan_models: set[str]) -> tup
         "",
         f"- Generated: {generated_at}",
         f"- Token API: {len(api_models)} models (`{endpoints['token-api']}`)",
-        f"- Token Plan: {len(plan_models)} models (`{endpoints['token-plan']}`)",
+        f"- Token Plan: {len(plan_models)} models (`{endpoints['token-plan']}`; public list, not subscription-scoped)",
         f"- Catalog: {len(active_models)} active models, {len(ignored)} ignored entries",
         "",
     ]
@@ -110,12 +114,12 @@ def build_report(data: dict, api_models: set[str], plan_models: set[str]) -> tup
         "catalog declares Token Plan availability but the live list does not contain it",
     )
     section(
-        "Endpoint expectation mismatch",
-        unexpected_plan,
-        "catalog says Token API only, but the model now appears on Token Plan; update endpoints",
+        "Token Plan /models entries not marked token-plan",
+        plan_list_extra,
+        "informational only: the Token Plan /models list is not subscription-scoped; confirm the published plan list before changing endpoints",
     )
 
-    drift = bool(new_api or new_plan_only or missing_api or missing_plan or unexpected_plan)
+    drift = bool(new_api or new_plan_only or missing_api or missing_plan)
     lines.extend(
         [
             "## Result",
