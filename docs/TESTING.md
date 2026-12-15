@@ -71,7 +71,7 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 
 | ID | 用例 | 预期 |
 |---|---|---|
-| UT-01 | 14 个预置 LLM 凭证注入 | `mode=chat`、`context_size` 正确，原凭证不丢 |
+| UT-01 | 14 个预置 LLM 凭证注入 | `mode=chat`、`context_size`、`function_calling_type`、`vision_support` 正确，原凭证不丢 |
 | UT-02 | 凭证注入不改写入参 | 原凭证字典不变 |
 | UT-03 | 自定义模型凭证不被改写 | 原样透传 |
 | UT-04 | 未知模型兜底 | 不抛异常，原样返回 |
@@ -140,10 +140,34 @@ python3 ../toolkit/validator/validate-difypkg.py \
 # Blocking failures: 0
 ```
 
-打包产物（`dist/tiangang-ai-0.1.0.difypkg`）：28 个文件，约 23.5 KB，含 14 个模型 yaml + `_position.yaml`，不含 Embedding / Rerank，也不含缓存、虚拟环境或密钥。
+打包产物（`dist/tiangang-ai-0.1.0.difypkg`）：28 个文件，约 23.9 KB，含 14 个模型 yaml + `_position.yaml`，不含 Embedding / Rerank，也不含缓存、虚拟环境或密钥。
+
+### 上游 live API 回归（2026-12-15）
+
+```bash
+TIANGANG_API_KEY=<Token API key> TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1 \
+  python -m unittest discover -s tests -p "test_live_api.py" -v
+# Ran 13 tests — OK (skipped=1，缺少 TIANGANG_TOKEN_PLAN_KEY)
+```
+
+结果：Token API / Token Plan 契约、14 个模型可达性、非流式与流式 chat、工具调用、参数透传、非法 Key/模型、视觉输入均通过；Token Plan 推理用例因未提供独立 Key 跳过。线上新增的 `MiniMax-M4` 不在当前确认清单中，未收录。
+
+### Dify Community 1.20.0 端到端实测（2026-12-15）
+
+在自建 Dify Community 1.20.0 测试工作区完成：
+
+- 本地安装 `dist/tiangang-ai-0.1.0.difypkg`：成功，供应商卡片显示 Tiangang AI 0.1.0，类型仅 LLM；
+- 配置 Token API 凭证：保存成功，provider 返回 `{"result":"success"}`；
+- 模型目录：Dify 返回 14 条预定义 LLM（全部 `status=active`），无 Embedding / Rerank；
+- 聊天：Chatbot Web App 使用 `deepseek-v4.1-flash` 与 `kimi-k3` 均能正常回答；
+- 视觉：`kimi-k3` 上传红色圆形测试图后回答 `Red`；
+- Agent 工具调用：`kimi-k3.1-pro` + 内置 `Current Time` 工具，成功调用并返回当前时间；
+- 问题与修复：首次 Dify Agent 测试中预定义模型没有把 `function_calling_type` 标记传给 OAICompat 基类，导致不发送 `tools`；已在 `models/llm/llm.py` 从模型 `features` 自动补齐 `function_calling_type` / `vision_support`，并增加单元测试，重新打包后在 Dify 1.20.0 回归通过。
+
+Dify Cloud 未测试；Token Plan 端点推理未测试（无独立 Token Plan Key）；自定义模型路径未做端到端测试。
 
 ### 已知限制
 
-- 当前 14 模型版本尚未在 Dify 社区版 / 云端重新做端到端验证；2026-12-10 的 Dify 1.17.1 端到端记录对应旧的 22 模型版本。
+- Dify Cloud 未测试；2026-12-10 的 Dify 1.17.1 记录对应旧的 22 模型版本，已被本次 14 模型版本的 Dify 1.20.0 结果取代。
 - Token Plan 端点测试需要单独的 `TIANGANG_TOKEN_PLAN_KEY`，当前未执行。
-- 视觉端到端验证需要设置 `TIANGANG_VISION_TEST=1`，当前仅做了 API 层面的历史验证。
+- Dify 中的自定义模型路径尚未做端到端验证。

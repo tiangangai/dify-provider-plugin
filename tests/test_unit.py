@@ -4,7 +4,7 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 
-from helpers import LLM_DIR, load_model_docs, sdk_available
+from helpers import EXPECTED_VISION, LLM_DIR, load_model_docs, sdk_available
 
 from dify_plugin.errors.model import CredentialsValidateFailedError  # noqa: E402
 
@@ -40,6 +40,11 @@ class TestLLMCredentials(unittest.TestCase):
                 self.assertGreater(int(merged["context_size"]), 0)
                 self.assertEqual(merged["api_key"], "k")
                 self.assertEqual(merged["endpoint_url"], "https://e/v1")
+                self.assertEqual(merged["function_calling_type"], "tool_call")
+                self.assertEqual(
+                    merged["vision_support"],
+                    "support" if schema.model in EXPECTED_VISION else "not_support",
+                )
 
     def test_ut02_credentials_not_mutated(self):
         credentials = {"api_key": "k", "endpoint_url": "https://e/v1"}

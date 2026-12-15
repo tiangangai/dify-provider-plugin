@@ -12,6 +12,8 @@ Initial release.
   GLM 5.3 / 5.3 Flash / 5.2, MiniMax M2.5.
 - Only models with publicly available weights are included in this release;
   closed-source models are not listed.
+- Predefined models expose their declared tool-calling and vision capabilities
+  to Dify's OpenAI-compatible model base class.
 - Token API and Token Plan endpoints.
 - Custom model IDs for models released after this version.
 - Credential validation against `qwen3.8-27b` with `minimax-m2.5` fallback.

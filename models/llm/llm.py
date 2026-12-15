@@ -78,6 +78,26 @@ class TiangangLLM(oai_compat_llm.OAICompatLargeLanguageModel):
                 for k, v in schema.model_properties.items()
             }
             merged.update(credentials)
+            # The OAICompat base class only emits OpenAI `tools` and parses
+            # `tool_calls` when this flag is `tool_call` (it defaults to
+            # `no_call`). Predefined models declare the capability in their
+            # `features` list, not in the provider credentials, so mirror it
+            # here as well. Customizable models carry their own values from
+            # the credential form and do not reach this branch.
+            features = {
+                (getattr(feature, "value", str(feature)))
+                for feature in (schema.features or [])
+            }
+            if "function_calling_type" not in merged:
+                merged["function_calling_type"] = (
+                    "tool_call"
+                    if features & {"tool-call", "multi-tool-call"}
+                    else "no_call"
+                )
+            if "vision_support" not in merged:
+                merged["vision_support"] = (
+                    "support" if "vision" in features else "not_support"
+                )
             return merged
 
         return dict(credentials)

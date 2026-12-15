@@ -30,8 +30,10 @@ Remaining work is the internal legal sign-off and the Dify end-to-end re-test.
 - [ ] Optionally test on Dify Cloud once credentials allow; the PR body
       currently states Dify Cloud was not exercised and offers to run it if
       required.
-- [ ] Re-test the trimmed 14-model package in Dify Community Edition if possible;
-      the existing 2026-12-10 end-to-end run used the previous 22-model catalog.
+- [x] Dify Community Edition 1.20.0 end-to-end test completed on 2026-12-15:
+      local install, credential validation, 14 LLM entries, chat, vision
+      (Kimi K3) and Agent tool calling (Kimi K3.1 Pro + Current Time tool).
+      Dify Cloud remains untested.
 - [x] Commit and push the source repository changes to
       `tiangangai/dify-provider-plugin` `main`:
       - `manifest.yaml` (14 open-weight LLMs, LLM-only permissions, tags)
@@ -89,9 +91,11 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
 |---|---|
 | Official `validate-difypkg.py` (dify-marketplace-toolkit) | 0 blocking failures; 4 warning categories explained in PR body |
 | `TIANGANG_SKIP_NETWORK=1 python -m unittest discover -s tests` | 50 tests OK, 13 skipped (live API / prebuilt package) |
+| Live Tiangang API tests (`TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1`) | 13 tests OK, 1 skipped (Token Plan key); all 14 models smoke-tested |
+| Dify Community 1.20.0 end-to-end | install, credentials, 14 models, chat, vision, Agent tool call passed |
 | Governance tag check | tags in controlled vocabulary |
 | Governance packaging rules | 0 blocking, 0 warning |
-| Package contents | 28 files, 23.5 KB, no venv/caches/secrets/binaries |
+| Package contents | 28 files, 23.9 KB, no venv/caches/secrets/binaries |
 
 > Note: `validate-difypkg.py` is local-only; CI on the PR will additionally run
 > PR-template checks, Marketplace duplicate-version checks, and install/upload

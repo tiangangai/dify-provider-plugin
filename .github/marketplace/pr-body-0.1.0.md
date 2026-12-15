@@ -160,26 +160,34 @@ Plan key, network, or a prebuilt package).
 
 ## Reviewer notes
 
-**Dify Cloud and the trimmed catalog not yet exercised in Dify.** The plugin's
-core flows were verified end to end on a self-hosted Dify Community Edition
-1.17.1 instance: installation from a local `.difypkg`, credential validation,
-chat (streaming and non-streaming) and agent tool calls. That run used the
-previous, larger catalog. The v0.1.0 package now publishes only the 14
-open-weight models listed above and has removed the Embedding/Rerank model
-types; the trimmed package passes the full static, unit and catalog test suite.
-Re-testing the trimmed package in Dify Community Edition and testing on Dify
-Cloud are pending. If these checks are required before approval, please say so
-and I will run them and report back.
+**Dify Community Edition 1.20.0 tested; Dify Cloud not tested.** The final
+v0.1.0 package was installed from a local file in a self-hosted Dify Community
+Edition 1.20.0 workspace and verified end to end: credential validation
+succeeded, 14 predefined LLM models loaded (with no Embedding/Rerank entries),
+chat via the web app worked (DeepSeek V4.1 Flash and Kimi K3), vision worked
+(Kimi K3 with an uploaded image), and Agent function calling worked (Kimi K3.1
+Pro with the built-in Current Time tool; the tool was invoked and returned the
+current time). Dify Cloud was not exercised because the plugin is not published
+yet. If a Cloud check is required before approval, please say so and I will run
+it and report back.
+
+**Live API validation.** With a Tiangang Token API key, the live test module
+passed against the upstream endpoints: the 14 catalog models are present on both
+Token API and Token Plan; chat and streaming worked; tool calling, vision and
+parameter forwarding worked; invalid-key/model handling worked; and a per-model
+smoke test passed for all 14 models. Token Plan inference was skipped because no
+Token Plan key was available.
 
 **`sensitive_capabilities` / `python_safety` warnings.** The flagged
 `requests.post` sites are the two credential-validation calls in
 `provider/tiangang.py`; the URL is built from the user's Base URL field, which is
 constrained by the form default and help text to the two declared Tiangang hosts.
 The remaining safety findings are heuristics on methods that return a credentials
-dictionary, for example `_augment_credentials`, which merges `mode` and
-`context_size` into the incoming credentials before calling the OpenAI-compatible
-base class. No credential value is logged, serialized or written to disk anywhere
-in the plugin.
+dictionary, for example `_augment_credentials`, which merges `mode`,
+`context_size` and capability flags derived from each model's declared features
+into the incoming credentials before calling the OpenAI-compatible base class.
+No credential value is logged, serialized or written to disk anywhere in the
+plugin.
 
 **`access_domains` warning.** Two of the outbound call sites build their URL from
 the user-supplied base URL at runtime, so static analysis can only extract one of
