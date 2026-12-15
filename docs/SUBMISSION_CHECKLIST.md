@@ -6,8 +6,9 @@ validators. The legal entity and official catalog links in
 organization `tiangangai` is verified for `tiangangaitp.com` and `fanshuic.com`.
 v0.1.0 publishes **14 open-weight LLMs only** (no embedding/rerank, no
 closed-source models).
-Remaining work is the internal legal sign-off, pushing the source changes, and
-opening the pull request from the company GitHub organization `tiangangai`.
+The source changes are pushed to `tiangangai/dify-provider-plugin` and the
+Marketplace PR is open: https://github.com/langgenius/dify-plugins/pull/4308 .
+Remaining work is the internal legal sign-off and the Dify end-to-end re-test.
 
 ## 1. Before you submit (human actions)
 
@@ -31,7 +32,7 @@ opening the pull request from the company GitHub organization `tiangangai`.
       required.
 - [ ] Re-test the trimmed 14-model package in Dify Community Edition if possible;
       the existing 2026-12-10 end-to-end run used the previous 22-model catalog.
-- [ ] Commit and push the source repository changes to
+- [x] Commit and push the source repository changes to
       `tiangangai/dify-provider-plugin` `main`:
       - `manifest.yaml` (14 open-weight LLMs, LLM-only permissions, tags)
       - `provider/tiangang.yaml` (LLM-only model types and sources)
@@ -45,6 +46,10 @@ opening the pull request from the company GitHub organization `tiangangai`.
       - `docs/MODEL_LICENSES.md` (new)
       - `docs/SUBMISSION_CHECKLIST.md` (new)
       - `.github/marketplace/pr-body-0.1.0.md` (updated)
+- [x] Marketplace PR opened: https://github.com/langgenius/dify-plugins/pull/4308
+      (head `tiangangai:tiangang-ai-0.1.0`, one file added). The first CI runs
+      are in `action_required` state, awaiting maintainer approval of the
+      first-time contributor's workflows.
 
 ## 2. Rebuild the package (only if the source changed)
 
@@ -104,7 +109,11 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
 - `gh` is authenticated as `luyulongtg` (admin of `tiangangai`) using the
   workspace-local config directory `.gh-config`; the token has the scopes
   `admin:org`, `gist`, `repo`.
-- No fork or push has been performed yet.
+- Source commit `b29be44` is pushed to
+  `tiangangai/dify-provider-plugin` `main`.
+- Fork: https://github.com/tiangangai/dify-plugins (branch
+  `tiangang-ai-0.1.0`); Marketplace PR:
+  https://github.com/langgenius/dify-plugins/pull/4308.
 - The built package lives at
   `dify-provider-plugin/dist/tiangang-ai-0.1.0.difypkg`.
 
