@@ -51,7 +51,8 @@ Remaining work is the internal legal sign-off and the Dify end-to-end re-test.
 - [x] Marketplace PR opened: https://github.com/langgenius/dify-plugins/pull/4308
       (head `tiangangai:tiangang-ai-0.1.0`, one file added). The first CI runs
       are in `action_required` state, awaiting maintainer approval of the
-      first-time contributor's workflows.
+      first-time contributor's workflows. The package file and PR body were
+      updated on 2026-12-15 after the Dify Agent tool-calling fix.
 
 ## 2. Rebuild the package (only if the source changed)
 
@@ -113,11 +114,12 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
 - `gh` is authenticated as `luyulongtg` (admin of `tiangangai`) using the
   workspace-local config directory `.gh-config`; the token has the scopes
   `admin:org`, `gist`, `repo`.
-- Source commit `b29be44` is pushed to
-  `tiangangai/dify-provider-plugin` `main`.
+- Source commits `b29be44`, `eb20609` and `bd0e3ac` are pushed to
+  `tiangangai/dify-provider-plugin` `main` (latest is the tool-calling fix).
 - Fork: https://github.com/tiangangai/dify-plugins (branch
   `tiangang-ai-0.1.0`); Marketplace PR:
-  https://github.com/langgenius/dify-plugins/pull/4308.
+  https://github.com/langgenius/dify-plugins/pull/4308. The package file in the
+  PR was updated to the fixed build; PR CI will need re-approval.
 - The built package lives at
   `dify-provider-plugin/dist/tiangang-ai-0.1.0.difypkg`.
 
