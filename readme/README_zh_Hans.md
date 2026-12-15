@@ -8,13 +8,14 @@
 
 ## 支持的模型
 
-### 大语言模型（20 款）
+本插件仅收录权重公开可下载的模型。
+
+### 开放权重的大语言模型（14 款）
 
 | Model ID | 上下文 | Vision | Function Calling |
 |---|---|---|---|
 | kimi-k3 | 1M | ✅ | ✅ |
 | kimi-k3.1-pro | 1M | ✅ | ✅ |
-| kimi-k3.1-pro-highspeed | 1M | ✅ | ✅ |
 | kimi-k2.6 | 256K | ✅ | ✅ |
 | deepseek-v4-pro | 1M | — | ✅ |
 | deepseek-v4-pro-0813 | 1M | — | ✅ |
@@ -22,28 +23,11 @@
 | deepseek-v4-flash-0731 | 1M | — | ✅ |
 | deepseek-v4.1-flash | 1M | ✅ | ✅ |
 | deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ |
-| qwen4-max | 1M | ✅ | ✅ |
-| qwen3.8-max | 1M | ✅ | ✅ |
 | qwen3.8-27b | 1M | ✅ | ✅ |
-| qwen3.7-max | 1M | ✅ | ✅ |
-| qwen3.7-plus | 1M | ✅ | ✅ |
-| glm-5.4 | 1M | ✅ | ✅ |
 | glm-5.3 | 1M | — | ✅ |
 | glm-5.3-flash | 1M | ✅ | ✅ |
 | glm-5.2 | 1M | — | ✅ |
 | minimax-m2.5 | 1M | — | ✅ |
-
-### 向量模型（Embedding）
-
-| Model ID | 上下文 |
-|---|---|
-| qwen3.7-text-embedding | 128K |
-
-### 重排序模型（Rerank）
-
-| Model ID | 上下文 |
-|---|---|
-| qwen3-rerank | 30K |
 
 ## API 端点
 
@@ -61,7 +45,7 @@
 3. 点击 **添加模型**。
 4. 填写 **API Key**，确认 **Base URL** 与您购买的产品一致。
 5. 点击 **保存** —— 插件会自动校验凭证。
-6. 预置的 22 个模型将出现在 Dify 的模型选择器中（对话、Agent、知识库等场景）。
+6. 预置的 14 个模型将出现在 Dify 的模型选择器中（对话、Agent、工作流等场景）。
 
 ## 获取 API Key
 
@@ -90,7 +74,7 @@ https://github.com/tiangangai/dify-provider-plugin
 
 ## 风险等级
 
-**中等（Medium）** —— 本插件处理用户提供的内容（提示词、图片、文档）并将其转发至天罡的 API 端点进行推理。Vision 模型接收用户上传的图片，这些图片被发送至天罡进行处理。插件本身不执行任意代码或访问本地文件系统（除运行时所需）。
+**中等（Medium）** —— 本插件处理用户提供的内容（提示词、图片）并将其转发至天罡的 API 端点进行推理。Vision 模型接收用户上传的图片，这些图片被发送至天罡进行处理。插件本身不执行任意代码或访问本地文件系统（除运行时所需）。
 
 ## 支持的 Dify 版本
 

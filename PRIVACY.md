@@ -18,7 +18,7 @@ The plugin itself **does not persistently store any user data**. At runtime:
 
 ### Sent to third parties
 
-All user content (prompts, conversation history, images uploaded to vision models, knowledge base documents sent to Embedding/Rerank) is transmitted over HTTPS to Tiangang's inference API endpoints:
+All user content (prompts, conversation history, images uploaded to vision models) is transmitted over HTTPS to Tiangang's inference API endpoints:
 
 - `https://api.tiangangaitp.com/v1` (Token API)
 - `https://token-plan.tiangangaitp.com/v1` (Token Plan)
@@ -35,8 +35,8 @@ These are the only external endpoints the plugin communicates with.
 
 ## Vision / Multimodal models
 
-Models with vision capability (kimi-k3, kimi-k3.1-pro, kimi-k3.1-pro-highspeed, kimi-k2.6, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, qwen4-max, qwen3.7-max, qwen3.7-plus, qwen3.8-max, qwen3.8-27b, glm-5.4, glm-5.3-flash) accept user-uploaded images as part of the chat message. These images are forwarded to Tiangang's API as base64 or URL data, exactly as Dify provides them. The plugin does not modify, compress, or store them.
+Models with vision capability (kimi-k3, kimi-k3.1-pro, kimi-k2.6, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, qwen3.8-27b, glm-5.3-flash) accept user-uploaded images as part of the chat message. These images are forwarded to Tiangang's API as base64 or URL data, exactly as Dify provides them. The plugin does not modify, compress, or store them.
 
 ## Contact
 
-For privacy-related questions, contact: support@tiangangaitp.com
+For privacy-related questions, contact: support@fanshuic.com

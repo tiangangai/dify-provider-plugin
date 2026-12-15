@@ -20,3 +20,6 @@ model-catalog/
 AGENTS.md
 CHANGELOG.md
 CONTRIBUTING.md
+
+.venv*/
+validation-report/

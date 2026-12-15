@@ -209,8 +209,7 @@ def main() -> int:
     models = data["models"]
     llm_count = sum(1 for model in models if model["type"] == "llm")
     print(
-        f"Catalog OK: {len(models)} models "
-        f"({llm_count} llm, {len(models) - llm_count} embedding/rerank), "
+        f"Catalog OK: {len(models)} models ({llm_count} llm), "
         f"{len(data['ignored'])} ignored entries"
     )
     return 0

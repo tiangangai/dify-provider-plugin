@@ -2,7 +2,7 @@
 
 C (contract) runs without credentials. D (inference) is skipped unless
 TIANGANG_API_KEY is set, and defaults to a single model with max_tokens=8 to
-keep cost negligible. Set TIANGANG_LIVE_MODELS=all for the 16-model smoke run.
+keep cost negligible. Set TIANGANG_LIVE_MODELS=all for the 14-model smoke run.
 """
 
 import base64
@@ -12,7 +12,9 @@ import struct
 import unittest
 import zlib
 
-from helpers import EXPECTED_EMBEDDING, EXPECTED_LLM, EXPECTED_RERANK
+import yaml
+
+from helpers import EXPECTED_LLM, PLUGIN_DIR
 
 import requests  # noqa: E402  (must be imported after the Dify SDK helper)
 
@@ -73,19 +75,25 @@ class TestLiveContract(unittest.TestCase):
         self.assertEqual(missing, [], f"missing on Token API: {missing}")
 
     def test_api03_predefined_llms_on_token_plan(self):
-        # Token Plan is a subset: these models are currently Token API only.
-        token_plan_gap = {"glm-5.4", "kimi-k3.1-pro-highspeed", "qwen4-max"}
-        missing = sorted(EXPECTED_LLM - self.plan_models - token_plan_gap)
+        missing = sorted(EXPECTED_LLM - self.plan_models)
         self.assertEqual(missing, [], f"missing on Token Plan: {missing}")
 
-    def test_api04_predefined_embedding_available(self):
-        self.assertEqual(sorted(EXPECTED_EMBEDDING - self.api_models), [])
-
-    def test_api05_predefined_rerank_available(self):
-        self.assertEqual(sorted(EXPECTED_RERANK - self.api_models), [])
-
-    def test_api06_report_model_drift(self):
-        new_models = sorted(self.api_models - EXPECTED_LLM - EXPECTED_EMBEDDING - EXPECTED_RERANK)
+    def test_api04_report_model_drift(self):
+        catalog = yaml.safe_load(
+            (PLUGIN_DIR / "model-catalog" / "models.yaml").read_text(encoding="utf-8")
+        )
+        known_ids = {model["id"] for model in catalog["models"]}
+        known_ids.update(
+            entry["id"] for entry in catalog["ignored"] if "id" in entry
+        )
+        prefixes = tuple(
+            entry["prefix"] for entry in catalog["ignored"] if "prefix" in entry
+        )
+        new_models = sorted(
+            model_id
+            for model_id in self.api_models
+            if model_id not in known_ids and not model_id.startswith(prefixes)
+        )
         print(f"\n[drift] {len(new_models)} live models not declared by the plugin:")
         for name in new_models:
             print(f"  - {name}")
@@ -207,32 +215,9 @@ class TestLiveInference(_InferenceBase):
         )
         self.assertEqual(response.status_code, 200, response.text[:400])
 
-    def test_lv09_embedding(self):
-        models = fetch_models(API_BASE)
-        candidates = [m for m in models if "embedding" in m]
-        if not candidates:
-            self.skipTest("no embedding model exposed by the endpoint")
-        model = os.environ.get("TIANGANG_EMBEDDING_MODEL", sorted(candidates)[0])
-        response = post("embeddings", {"model": model, "input": "hello"})
-        self.assertEqual(response.status_code, 200, response.text[:400])
-        self.assertGreater(len(response.json()["data"][0]["embedding"]), 0)
-
-    def test_lv10_rerank(self):
-        models = fetch_models(API_BASE)
-        candidates = [m for m in models if "rerank" in m]
-        model = os.environ.get("TIANGANG_RERANK_MODEL", sorted(candidates)[0] if candidates else "qwen3-rerank")
-        response = post(
-            "rerank",
-            {"model": model, "query": "what is dify",
-             "documents": ["dify is an LLM app platform", "bananas are yellow"], "top_n": 2},
-        )
-        if response.status_code == 404:
-            self.skipTest("rerank endpoint not live yet")
-        self.assertEqual(response.status_code, 200, response.text[:400])
-
-    def test_lv11_sixteen_model_smoke(self):
+    def test_lv09_catalog_model_smoke(self):
         if os.environ.get("TIANGANG_LIVE_MODELS") != "all":
-            self.skipTest("set TIANGANG_LIVE_MODELS=all to run the 16-model smoke test")
+            self.skipTest("set TIANGANG_LIVE_MODELS=all to run the 14-model smoke test")
         failures = []
         for model in sorted(EXPECTED_LLM):
             with self.subTest(model=model):

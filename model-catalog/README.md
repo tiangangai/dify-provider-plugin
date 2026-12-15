@@ -1,6 +1,8 @@
 # Model catalog
 
 Single source of truth for the Tiangang MaaS models exposed by this plugin.
+The current plugin release publishes only LLM models whose weights are publicly
+available; closed-source models must not be added to the active `models` list.
 
 ```
 model-catalog/
@@ -22,7 +24,7 @@ model-catalog/
 | Field | Meaning |
 |---|---|
 | `id` | Exact model ID sent to the API |
-| `type` | `llm`, `text-embedding` or `rerank` |
+| `type` | `llm` in the current release (schema also reserves `text-embedding` / `rerank`) |
 | `label.en_US` / `label.zh_Hans` | Display names |
 | `context_size` | Context window from the vendor's official documentation |
 | `features` | `tool-call`, `vision`; must be empty for embedding/rerank |

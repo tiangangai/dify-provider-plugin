@@ -18,8 +18,6 @@ except ImportError:  # pragma: no cover - SDK is a test dependency
 PLUGIN_DIR = Path(__file__).resolve().parents[1]
 MODELS_DIR = PLUGIN_DIR / "models"
 LLM_DIR = MODELS_DIR / "llm"
-EMBEDDING_DIR = MODELS_DIR / "text_embedding"
-RERANK_DIR = MODELS_DIR / "rerank"
 PACKAGE = PLUGIN_DIR / "dist" / "tiangang-ai-0.1.0.difypkg"
 
 if str(PLUGIN_DIR) not in sys.path:
@@ -29,7 +27,6 @@ if str(PLUGIN_DIR) not in sys.path:
 EXPECTED_LLM = {
     "kimi-k3",
     "kimi-k3.1-pro",
-    "kimi-k3.1-pro-highspeed",
     "kimi-k2.6",
     "deepseek-v4-pro",
     "deepseek-v4-pro-0813",
@@ -37,12 +34,7 @@ EXPECTED_LLM = {
     "deepseek-v4-flash-0731",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
-    "qwen4-max",
-    "qwen3.8-max",
     "qwen3.8-27b",
-    "qwen3.7-max",
-    "qwen3.7-plus",
-    "glm-5.4",
     "glm-5.3",
     "glm-5.3-flash",
     "glm-5.2",
@@ -52,21 +44,12 @@ EXPECTED_LLM = {
 EXPECTED_VISION = {
     "kimi-k3",
     "kimi-k3.1-pro",
-    "kimi-k3.1-pro-highspeed",
     "kimi-k2.6",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
-    "qwen4-max",
-    "qwen3.7-max",
-    "qwen3.7-plus",
-    "qwen3.8-max",
     "qwen3.8-27b",
-    "glm-5.4",
     "glm-5.3-flash",
 }
-
-EXPECTED_EMBEDDING = {"qwen3.7-text-embedding"}
-EXPECTED_RERANK = {"qwen3-rerank"}
 
 FORBIDDEN_PACKAGE_PATTERNS = (
     "__pycache__",

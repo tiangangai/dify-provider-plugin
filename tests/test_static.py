@@ -4,16 +4,12 @@ import unittest
 import zipfile
 
 from helpers import (
-    EMBEDDING_DIR,
-    EXPECTED_EMBEDDING,
     EXPECTED_LLM,
-    EXPECTED_RERANK,
     EXPECTED_VISION,
     FORBIDDEN_PACKAGE_PATTERNS,
     LLM_DIR,
     PACKAGE,
     PLUGIN_DIR,
-    RERANK_DIR,
     load_model_docs,
     load_position,
     load_yaml,
@@ -50,8 +46,9 @@ class TestManifest(unittest.TestCase):
     def test_st04_resource_permissions(self):
         model = self.manifest["resource"]["permission"]["model"]
         self.assertTrue(model["enabled"])
-        for capability in ("llm", "text_embedding", "rerank"):
-            self.assertTrue(model[capability], capability)
+        self.assertTrue(model["llm"])
+        self.assertFalse(model.get("text_embedding", False))
+        self.assertFalse(model.get("rerank", False))
 
 
 class TestProviderYaml(unittest.TestCase):
@@ -62,8 +59,9 @@ class TestProviderYaml(unittest.TestCase):
     def test_st05_model_types_and_methods(self):
         self.assertEqual(
             set(self.provider["supported_model_types"]),
-            {"llm", "text-embedding", "rerank"},
+            {"llm"},
         )
+        self.assertEqual(set(self.provider["models"]), {"llm"})
         methods = set(self.provider["configurate_methods"])
         self.assertIn("predefined-model", methods)
         self.assertIn("customizable-model", methods)
@@ -71,8 +69,6 @@ class TestProviderYaml(unittest.TestCase):
     def test_st06_predefined_globs_resolve(self):
         expected = {
             "llm": (len(EXPECTED_LLM), LLM_DIR),
-            "text_embedding": (len(EXPECTED_EMBEDDING), EMBEDDING_DIR),
-            "rerank": (len(EXPECTED_RERANK), RERANK_DIR),
         }
         for model_type, (count, directory) in expected.items():
             patterns = self.provider["models"][model_type]["predefined"]
@@ -95,7 +91,7 @@ class TestProviderYaml(unittest.TestCase):
 
     def test_st08_model_sources_exist(self):
         sources = self.provider["extra"]["python"]["model_sources"]
-        self.assertGreaterEqual(len(sources), 3)
+        self.assertEqual(sources, ["models/llm/llm.py"])
         for rel in sources:
             self.assertTrue((PLUGIN_DIR / rel).is_file(), rel)
 
@@ -104,18 +100,12 @@ class TestModelDeclarations(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.llm_docs = load_model_docs(LLM_DIR)
-        cls.embedding_docs = load_model_docs(EMBEDDING_DIR)
-        cls.rerank_docs = load_model_docs(RERANK_DIR)
 
     def test_st09_model_ids_match_filenames_and_unique(self):
-        all_paths = list(self.llm_docs) + list(self.embedding_docs) + list(self.rerank_docs)
+        all_paths = list(self.llm_docs)
         ids = []
         for path in all_paths:
-            doc = (
-                self.llm_docs.get(path)
-                or self.embedding_docs.get(path)
-                or self.rerank_docs.get(path)
-            )
+            doc = self.llm_docs.get(path)
             with self.subTest(model=path.name):
                 self.assertEqual(doc["model"], path.stem)
             ids.append(doc["model"])
@@ -135,25 +125,16 @@ class TestModelDeclarations(unittest.TestCase):
 
     def test_st11_features_are_valid_enums(self):
         allowed = {"tool-call", "vision"}
-        for docs in (self.llm_docs, self.embedding_docs, self.rerank_docs):
-            for doc in docs.values():
-                with self.subTest(model=doc["model"]):
-                    self.assertTrue(set(doc.get("features") or []) <= allowed)
+        for doc in self.llm_docs.values():
+            with self.subTest(model=doc["model"]):
+                self.assertTrue(set(doc.get("features") or []) <= allowed)
 
-    def test_st12_embedding_and_rerank_properties(self):
-        embedding = next(iter(self.embedding_docs.values()))
-        self.assertEqual(embedding["model_type"], "text-embedding")
-        self.assertGreater(int(embedding["model_properties"]["context_size"]), 0)
-        rerank = next(iter(self.rerank_docs.values()))
-        self.assertEqual(rerank["model_type"], "rerank")
-        self.assertGreater(int(rerank["model_properties"]["context_size"]), 0)
+    def test_st12_no_embedding_or_rerank_models(self):
+        self.assertFalse((PLUGIN_DIR / "models" / "text_embedding").exists())
+        self.assertFalse((PLUGIN_DIR / "models" / "rerank").exists())
 
     def test_st13_positions_cover_all_models(self):
-        cases = (
-            (LLM_DIR, self.llm_docs),
-            (EMBEDDING_DIR, self.embedding_docs),
-            (RERANK_DIR, self.rerank_docs),
-        )
+        cases = ((LLM_DIR, self.llm_docs),)
         for directory, docs in cases:
             with self.subTest(directory=directory.name):
                 position = load_position(directory)
@@ -167,11 +148,7 @@ class TestModelDeclarations(unittest.TestCase):
     def test_st14_declarations_parse_with_real_sdk(self):
         from dify_plugin.entities.model import AIModelEntity
 
-        docs = (
-            list(self.llm_docs.values())
-            + list(self.embedding_docs.values())
-            + list(self.rerank_docs.values())
-        )
+        docs = list(self.llm_docs.values())
         for doc in docs:
             with self.subTest(model=doc["model"]):
                 entity = AIModelEntity(**doc)

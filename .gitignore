@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.pyo
 .venv/
+.venv*/
 venv/
 
 # macOS
@@ -12,6 +13,7 @@ venv/
 dist/
 packages/
 *.difypkg
+validation-report/
 
 # Secrets and local configuration
 .env

@@ -5,11 +5,11 @@ label:
 description:
   en_US: |
     Tiangang AI is China's leading third-party AI industry platform.
-    Access 20+ frontier LLMs from Kimi, DeepSeek, Qwen, GLM, MiniMax — plus Embedding and Rerank models.
+    Access 14 open-weight LLMs from Kimi, DeepSeek, Qwen, GLM, MiniMax.
     Supports both Tiangang Token API (pay-per-call) and Token Plan (subscription).
   zh_Hans: |
     天罡智算是国内领先的开放第三方 AI 产业生态市场。
-    接入 20+ 前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax）及 Embedding、Rerank 能力。
+    预置 14 款开放权重前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax）。
     支持大模型 Token API（按量计费）和 Token Plan（套餐订阅）两种产品。
 
 icon_small:
@@ -28,8 +28,6 @@ help:
 
 supported_model_types:
   - llm
-  - text-embedding
-  - rerank
 
 configurate_methods:
   - predefined-model
@@ -39,12 +37,6 @@ models:
   llm:
     predefined:
       - "models/llm/*.yaml"
-  text_embedding:
-    predefined:
-      - "models/text_embedding/*.yaml"
-  rerank:
-    predefined:
-      - "models/rerank/*.yaml"
 
 provider_credential_schema:
   credential_form_schemas:
@@ -179,5 +171,3 @@ extra:
     provider_source: provider/tiangang.py
     model_sources:
       - models/llm/llm.py
-      - models/text_embedding/text_embedding.py
-      - models/rerank/rerank.py

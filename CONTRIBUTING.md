@@ -31,5 +31,5 @@ Open a GitHub issue with:
 - The exact error message and `req_id` (if available)
 - Steps to reproduce
 
-For security issues, contact support@tiangangaitp.com instead of opening a
+For security issues, contact support@fanshuic.com instead of opening a
 public issue.

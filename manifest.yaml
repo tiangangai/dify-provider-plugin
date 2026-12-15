@@ -17,17 +17,15 @@ resource:
     model:
       enabled: true
       llm: true
-      text_embedding: true
-      rerank: true
 plugins:
   models:
     - provider/tiangang.yaml
 created_at: "2026-10-08T00:00:00Z"
 author: tiangangai
-author_email: support@tiangangaitp.com
+author_email: support@fanshuic.com
 description:
-  en_US: Tiangang AI — China's leading third-party AI industry platform. Access 20+ frontier LLMs (Kimi, DeepSeek, Qwen, GLM, MiniMax), plus Embedding and Rerank models, all pre-configured for Dify.
-  zh_Hans: 天罡智算 — 国内领先的开放第三方 AI 产业生态市场。预置 20+ 前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax）及 Embedding、Rerank 能力，开箱即用。
+  en_US: Tiangang AI — China's leading third-party AI industry platform. Access 14 open-weight LLMs (Kimi, DeepSeek, Qwen, GLM, MiniMax), all pre-configured for Dify.
+  zh_Hans: 天罡智算 — 国内领先的开放第三方 AI 产业生态市场。预置 14 款开放权重前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax），开箱即用。
 icon: icon.png
 label:
   en_US: Tiangang AI
@@ -36,8 +34,12 @@ categories:
   - model
 privacy: "./PRIVACY.md"
 repo: https://github.com/tiangangai/dify-provider-plugin
-contact: support@tiangangaitp.com
+contact: support@fanshuic.com
 network:
   domains:
     - api.tiangangaitp.com
     - token-plan.tiangangaitp.com
+tags:
+  - agent
+  - rag
+  - productivity

@@ -8,13 +8,14 @@ Tiangang AI is China's leading third-party AI industry platform, aggregating top
 
 ## Supported Models
 
-### Large Language Models (20)
+Only models with publicly available weights are included in this plugin.
+
+### Open-Weight Large Language Models (14)
 
 | Model ID | Context | Vision | Function Calling |
 |---|---|---|---|
 | kimi-k3 | 1M | ✅ | ✅ |
 | kimi-k3.1-pro | 1M | ✅ | ✅ |
-| kimi-k3.1-pro-highspeed | 1M | ✅ | ✅ |
 | kimi-k2.6 | 256K | ✅ | ✅ |
 | deepseek-v4-pro | 1M | — | ✅ |
 | deepseek-v4-pro-0813 | 1M | — | ✅ |
@@ -22,28 +23,11 @@ Tiangang AI is China's leading third-party AI industry platform, aggregating top
 | deepseek-v4-flash-0731 | 1M | — | ✅ |
 | deepseek-v4.1-flash | 1M | ✅ | ✅ |
 | deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ |
-| qwen4-max | 1M | ✅ | ✅ |
-| qwen3.8-max | 1M | ✅ | ✅ |
 | qwen3.8-27b | 1M | ✅ | ✅ |
-| qwen3.7-max | 1M | ✅ | ✅ |
-| qwen3.7-plus | 1M | ✅ | ✅ |
-| glm-5.4 | 1M | ✅ | ✅ |
 | glm-5.3 | 1M | — | ✅ |
 | glm-5.3-flash | 1M | ✅ | ✅ |
 | glm-5.2 | 1M | — | ✅ |
 | minimax-m2.5 | 1M | — | ✅ |
-
-### Embedding
-
-| Model ID | Context |
-|---|---|
-| qwen3.7-text-embedding | 128K |
-
-### Rerank
-
-| Model ID | Context |
-|---|---|
-| qwen3-rerank | 30K |
 
 ## API Endpoints
 
@@ -61,7 +45,7 @@ Tiangang AI offers two products — choose the one you subscribed to:
 3. Click **Add Model** for each credential set.
 4. Paste your **API Key** and confirm the **Base URL** matches your product (Token API vs Token Plan).
 5. Click **Save** — the plugin will validate your credentials automatically.
-6. Pre-configured models will appear in the model selector across Dify (chat, agent, knowledge, etc.).
+6. Pre-configured models will appear in the model selector across Dify (chat, agent, workflow, etc.).
 
 ## Getting an API Key
 
@@ -105,7 +89,7 @@ python3 scripts/check_model_drift.py
 ```
 manifest.yaml       Plugin manifest (package root)
 provider/           Provider definition, credential schema and validation
-models/             LLM, text-embedding and rerank declarations
+models/             LLM declarations
 tests/              Static, unit, live API and catalog consistency tests
 model-catalog/      Model metadata shared with the README tables and tests
 scripts/            Catalog validation, drift check, packaging
@@ -123,7 +107,7 @@ No other external endpoints are accessed.
 
 ## Risk Level
 
-**Medium** — This plugin handles user-provided content (prompts, images, documents) and forwards it to Tiangang's API endpoints for inference. It does not execute arbitrary code or access the local filesystem beyond plugin runtime requirements. Vision-capable models accept user-uploaded images, which are transmitted to Tiangang for processing.
+**Medium** — This plugin handles user-provided content (prompts, images) and forwards it to Tiangang's API endpoints for inference. It does not execute arbitrary code or access the local filesystem beyond plugin runtime requirements. Vision-capable models accept user-uploaded images, which are transmitted to Tiangang for processing.
 
 ## Supported Dify Version
 

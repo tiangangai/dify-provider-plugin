@@ -7,7 +7,7 @@ Instructions for AI coding agents working in this repository.
 ```
 manifest.yaml     Dify plugin manifest — the repository root is the package root
 provider/         Provider definition, credential schema, credential validation
-models/           llm/, text_embedding/, rerank/ model declarations
+models/           llm/ model declarations
 tests/            Static, unit, live API and catalog consistency tests
 model-catalog/    Model metadata shared with the README tables and tests
 docs/             Testing, model maintenance and release guides
@@ -52,10 +52,11 @@ python3 scripts/check_model_drift.py
    order. It is not a list of objects.
 4. Every model YAML must match `AIModelEntity`; declared `features` must only
    use `tool-call` and `vision`.
+   Only LLM models with publicly available weights are published in this plugin.
 5. When adding or removing a model, update all of:
    - `model-catalog/models.yaml`
-   - `models/<type>/<model>.yaml`
-   - `models/<type>/_position.yaml`
+   - `models/llm/<model>.yaml`
+   - `models/llm/_position.yaml`
    - English and Chinese README model tables
    - `tests/helpers.py` expected model sets
    The catalog and plugin declarations are cross-checked by

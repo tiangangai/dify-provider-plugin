@@ -2,11 +2,11 @@
 
 ## Plugin information
 
-- **Author**: tiangangai
+- **Author**: tiangangai (verified company GitHub organization of Shanghai Fanshu Zhisuan Computing Technology Co., Ltd., corporate contact email support@fanshuic.com)
 - **Plugin name**: tiangang-ai
 - **Version**: 0.1.0
 - **Source repository**: https://github.com/tiangangai/dify-provider-plugin
-- **Contact**: support@tiangangaitp.com
+- **Contact**: support@fanshuic.com
 
 ## Submission type
 
@@ -18,18 +18,64 @@
 Initial release of the Tiangang AI model provider plugin.
 
 Tiangang AI is an OpenAI-compatible model aggregation platform. This plugin
-registers it as a Dify model provider with three model types:
+registers it as a Dify model provider with one model type:
 
-- 20 pre-configured LLMs from Kimi, DeepSeek, Qwen, GLM and MiniMax
-- `qwen3.7-text-embedding` for text embedding
-- `qwen3-rerank` for rerank
+- 14 pre-configured open-weight LLMs from Kimi, DeepSeek, Qwen, GLM and MiniMax
 
-Users add an API key and pick a base URL (Token API pay-per-call or Token Plan
-subscription). The 22 models then appear in chat, agent, workflow and knowledge
-base model pickers. Capabilities (tool calls, vision, context size) are declared
-per model and were verified with live API calls rather than copied from marketing
-pages. A customizable-model path lets users add model IDs released after this
-version without waiting for a plugin update.
+Only models with publicly available weights are included in v0.1.0. No
+closed-source models are listed.
+
+Model IDs: `kimi-k3`, `kimi-k3.1-pro`, `kimi-k2.6`, `deepseek-v4-pro`,
+`deepseek-v4-pro-0813`, `deepseek-v4-flash`, `deepseek-v4-flash-0731`,
+`deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017`, `qwen3.8-27b`, `glm-5.3`,
+`glm-5.3-flash`, `glm-5.2`, `minimax-m2.5`.
+
+Users add a Tiangang API key and pick a base URL (Token API pay-per-call or Token
+Plan subscription). The 14 models then appear in chat, agent and workflow model
+pickers. Capabilities (tool calls, vision, context size) are declared per model
+and were verified with live API calls rather than copied from marketing pages. A
+customizable-model path lets users add model IDs released after this version
+without waiting for a plugin update.
+
+## Third-party models: source availability and authorization
+
+The catalog includes third-party models from Moonshot Kimi, DeepSeek, Alibaba
+Qwen, Zhipu GLM and MiniMax. All 14 models have publicly downloadable weights
+under their respective upstream licenses; **no closed-source models are listed
+in v0.1.0**. The per-model license table is in
+[`docs/MODEL_LICENSES.md`](https://github.com/tiangangai/dify-provider-plugin/blob/main/docs/MODEL_LICENSES.md).
+
+All inference traffic goes **only** to Tiangang's own endpoints
+(`api.tiangangaitp.com`, `token-plan.tiangangaitp.com`), where Tiangang serves
+these models under its own supplier relationships with the upstream providers
+and/or their authorized distributors. The plugin never connects to upstream
+vendors directly, contains no vendor model weights or code, and end users
+authenticate with their own Tiangang key.
+
+- Model licenses, supplier relationships and reviewer evidence: see
+  [`docs/MODEL_LICENSES.md`](https://github.com/tiangangai/dify-provider-plugin/blob/main/docs/MODEL_LICENSES.md)
+  in the source repository.
+- Official catalog pages:
+  - https://www.tiangangaitp.com/ (platform model showcase)
+  - https://www.tiangangaitp.com/activity/token-plan (Token Plan model list)
+  - https://docs.tiangangaitp.com/market/ (API and model documentation)
+- Redacted supplier/distribution agreements or a written authorization
+  attestation can be provided to reviewers privately via
+  support@fanshuic.com.
+- Upstream model names are used solely to identify the routed model
+  (nominative/interoperability use); trademarks belong to their owners.
+
+## Submitting entity
+
+This submission is made by **Shanghai Fanshu Zhisuan Computing Technology Co.,
+Ltd.**, operator of the Tiangang AI platform (the registered Chinese legal name
+is listed in `docs/MODEL_LICENSES.md`), through its organization account
+`tiangangai` (corporate email domain @fanshuic.com on all committers,
+enterprise GitHub). Company verification: Unified Social Credit Code
+91310120MAD9L6PX9D; Shanghai ICP filing No. 2024081915-1 for tiangangaitp.com.
+The GitHub organization is verified by GitHub for the domains
+`tiangangaitp.com` (profile website) and `fanshuic.com` (profile email).
+Future versions will be submitted from the same organization.
 
 ## Risk level
 
@@ -62,10 +108,9 @@ the filesystem, does not read arbitrary user-provided URLs, and does not proxy o
 crawl.
 
 User content is forwarded unchanged to Tiangang's inference API over HTTPS:
-prompts and conversation history, images uploaded to vision-capable models, and
-documents sent to embedding or rerank. Nothing is persisted, logged or cached by
-the plugin. The API key is held in memory for the duration of a call and never
-written to disk.
+prompts, conversation history and images uploaded to vision-capable models.
+Nothing is persisted, logged or cached by the plugin. The API key is held in
+memory for the duration of a call and never written to disk.
 
 Tool-call support is limited to translating tool definitions and tool call
 results between Dify and the upstream API. The plugin never executes a tool
@@ -79,14 +124,15 @@ Package build:
 dify plugin package . -o dist/tiangang-ai-0.1.0.difypkg
 ```
 
-Marketplace package validation:
+Marketplace package validation (dify-marketplace-toolkit @ main, 2026-12-15):
 
 ```bash
 python3 validator/validate-difypkg.py dist/tiangang-ai-0.1.0.difypkg \
-  --output-dir ./validation-report
+  --output-dir ./validation-report \
+  --pr-body-file .github/marketplace/pr-body-0.1.0.md
 ```
 
-Result: 0 blocking failures. All blocking checks pass:
+Result: **0 blocking failures**. All blocking checks pass:
 
 | Check | Result |
 |---|---|
@@ -97,33 +143,43 @@ Result: 0 blocking failures. All blocking checks pass:
 | `readme_metadata` | PASS |
 | `package_dependencies` | PASS |
 | `python_compile` | PASS |
+| `sensitive_capabilities` | PASS (signals disclosed, see notes) |
 
-Three warning categories remain and are explained in Reviewer notes:
-`python_safety`, `access_domains`, `dependency_vulnerabilities`.
+Four warning categories remain and are explained in Reviewer notes:
+`python_safety`, `access_domains`, `dependency_vulnerabilities`,
+`sensitive_capabilities`.
 
-Plugin test suite (static, unit and catalog consistency):
+Plugin test suite (static, unit and catalog consistency, Python 3.12):
 
 ```bash
-TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests -v
+TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests
 ```
 
-Result: 54 tests, OK (17 skipped; skipped cases require a live API key or a
-prebuilt package).
+Result: 50 tests, OK (13 skipped; skipped cases require a live API key, Token
+Plan key, network, or a prebuilt package).
 
 ## Reviewer notes
 
-**Dify Cloud not yet tested.** The plugin was verified end to end on a
-self-hosted Dify Community Edition 1.17.1 instance: installation from a local
-`.difypkg`, credential validation, all 22 models listed, chat (streaming and
-non-streaming), agent tool calls, and knowledge base embedding and rerank. Dify
-Cloud was not exercised because the plugin is not published yet. If a Cloud check
-is required before approval, please say so and I will run it and report back.
+**Dify Cloud and the trimmed catalog not yet exercised in Dify.** The plugin's
+core flows were verified end to end on a self-hosted Dify Community Edition
+1.17.1 instance: installation from a local `.difypkg`, credential validation,
+chat (streaming and non-streaming) and agent tool calls. That run used the
+previous, larger catalog. The v0.1.0 package now publishes only the 14
+open-weight models listed above and has removed the Embedding/Rerank model
+types; the trimmed package passes the full static, unit and catalog test suite.
+Re-testing the trimmed package in Dify Community Edition and testing on Dify
+Cloud are pending. If these checks are required before approval, please say so
+and I will run them and report back.
 
-**`python_safety` warnings.** The five findings are heuristics on methods that
-return a credentials dictionary, for example `_augment_credentials`, which merges
-`mode` and `context_size` into the incoming credentials before calling the
-OpenAI-compatible base class. No credential value is logged, serialized or
-written to disk anywhere in the plugin.
+**`sensitive_capabilities` / `python_safety` warnings.** The flagged
+`requests.post` sites are the two credential-validation calls in
+`provider/tiangang.py`; the URL is built from the user's Base URL field, which is
+constrained by the form default and help text to the two declared Tiangang hosts.
+The remaining safety findings are heuristics on methods that return a credentials
+dictionary, for example `_augment_credentials`, which merges `mode` and
+`context_size` into the incoming credentials before calling the OpenAI-compatible
+base class. No credential value is logged, serialized or written to disk anywhere
+in the plugin.
 
 **`access_domains` warning.** Two of the outbound call sites build their URL from
 the user-supplied base URL at runtime, so static analysis can only extract one of

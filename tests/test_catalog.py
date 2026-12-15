@@ -7,10 +7,8 @@ from pathlib import Path
 import yaml
 
 from helpers import (
-    EMBEDDING_DIR,
     LLM_DIR,
     PLUGIN_DIR,
-    RERANK_DIR,
     load_model_docs,
 )
 
@@ -22,8 +20,6 @@ from validate_model_catalog import validate_catalog  # noqa: E402
 
 TYPE_DIRS = {
     "llm": LLM_DIR,
-    "text-embedding": EMBEDDING_DIR,
-    "rerank": RERANK_DIR,
 }
 
 

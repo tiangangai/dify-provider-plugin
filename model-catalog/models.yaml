@@ -1,9 +1,11 @@
 version: 1
-updated_at: "2026-12-13"
+updated_at: "2026-12-15"
 
 # Source of truth for Tiangang MaaS models exposed by our integrations.
 # Keep this file in sync with the plugin model declarations; the test suite
 # fails when the two drift apart.
+# v0.1.0 publishes only the 14 models confirmed by the product owner as
+# open-weight (publicly downloadable weights). Do not add closed-source models.
 endpoints:
   token-api: "https://api.tiangangaitp.com/v1"
   token-plan: "https://token-plan.tiangangaitp.com/v1"
@@ -32,18 +34,6 @@ models:
     status: active
     verified_at: "2026-12-10"
     source: "https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart"
-
-  - id: kimi-k3.1-pro-highspeed
-    type: llm
-    label:
-      en_US: Kimi K3.1 Pro Highspeed
-      zh_Hans: Kimi K3.1 Pro Highspeed
-    context_size: 1048576
-    features: [tool-call, vision]
-    endpoints: [token-api]
-    status: active
-    verified_at: "2026-12-10"
-    source: "https://www.kimi.com/code/docs/kimi-code/models"
 
   - id: kimi-k2.6
     type: llm
@@ -125,30 +115,6 @@ models:
     source: "https://api-docs.deepseek.com/quick_start/pricing/"
 
   # Qwen
-  - id: qwen4-max
-    type: llm
-    label:
-      en_US: Qwen4 Max
-      zh_Hans: 通义千问4 Max
-    context_size: 1000000
-    features: [tool-call, vision]
-    endpoints: [token-api]
-    status: active
-    verified_at: "2026-12-10"
-    source: "https://help.aliyun.com/zh/model-studio/qwen4-max"
-    notes: "Vision requires images of at least a few hundred pixels; tiny images are rejected."
-
-  - id: qwen3.8-max
-    type: llm
-    label:
-      en_US: Qwen3.8 Max
-      zh_Hans: 通义千问3.8 Max
-    context_size: 1000000
-    features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
-    status: active
-    verified_at: "2026-12-10"
-
   - id: qwen3.8-27b
     type: llm
     label:
@@ -160,41 +126,7 @@ models:
     status: active
     verified_at: "2026-12-10"
 
-  - id: qwen3.7-max
-    type: llm
-    label:
-      en_US: Qwen3.7 Max
-      zh_Hans: 通义千问3.7 Max
-    context_size: 1000000
-    features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
-    status: active
-    verified_at: "2026-12-10"
-
-  - id: qwen3.7-plus
-    type: llm
-    label:
-      en_US: Qwen3.7 Plus
-      zh_Hans: 通义千问3.7 Plus
-    context_size: 1000000
-    features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
-    status: active
-    verified_at: "2026-12-10"
-
   # GLM
-  - id: glm-5.4
-    type: llm
-    label:
-      en_US: GLM 5.4
-      zh_Hans: GLM 5.4
-    context_size: 1048576
-    features: [tool-call, vision]
-    endpoints: [token-api]
-    status: active
-    verified_at: "2026-12-10"
-    source: "https://docs.bigmodel.cn/cn/guide/models/glm-5.4"
-
   - id: glm-5.3
     type: llm
     label:
@@ -240,34 +172,36 @@ models:
     status: active
     verified_at: "2026-12-10"
 
-  # Embedding / Rerank
-  - id: qwen3.7-text-embedding
-    type: text-embedding
-    label:
-      en_US: Qwen3.7 Text Embedding
-      zh_Hans: 通义千问3.7 文本向量
-    context_size: 131072
-    features: []
-    endpoints: [token-api]
-    status: active
-    verified_at: "2026-12-10"
-    source: "https://help.aliyun.com/zh/model-studio/qwen3-7-text-embedding"
-
-  - id: qwen3-rerank
-    type: rerank
-    label:
-      en_US: Qwen3 Rerank
-      zh_Hans: 通义千问 Rerank
-    context_size: 30000
-    features: []
-    endpoints: [token-api]
-    status: active
-    verified_at: "2026-12-10"
-    source: "https://help.aliyun.com/zh/model-studio/qwen3-rerank"
-
 # Live IDs that are intentionally not exposed as plugin models.
 # exact `id` matches take precedence; `prefix` matches any ID starting with it.
 ignored:
+  # v0.1.0 publishes only confirmed open-weight LLMs. The IDs below are still
+  # served by Tiangang for other integrations but are intentionally excluded
+  # from this plugin.
+  - id: kimi-k3.1-pro-highspeed
+    category: other
+    reason: "Excluded from v0.1.0: not in the product owner's confirmed open-weight list; the K3.1 Pro weights are published, but Highspeed is a separate serving variant."
+  - id: qwen4-max
+    category: other
+    reason: "Excluded from v0.1.0: closed-source flagship, no public weights."
+  - id: qwen3.8-max
+    category: other
+    reason: "Excluded from v0.1.0: not in the confirmed open-weight list; hosted API capabilities differ from the downloadable weights."
+  - id: qwen3.7-max
+    category: other
+    reason: "Excluded from v0.1.0: closed-source model, no public checkpoints."
+  - id: qwen3.7-plus
+    category: other
+    reason: "Excluded from v0.1.0: closed-source model, no public checkpoints."
+  - id: qwen3.7-text-embedding
+    category: other
+    reason: "Excluded from v0.1.0: embedding model, API-only, no public weights."
+  - id: qwen3-rerank
+    category: other
+    reason: "Excluded from v0.1.0: rerank model, hosted API without public weights."
+  - id: glm-5.4
+    category: other
+    reason: "Excluded from v0.1.0: weights not published as of 2026-12-15."
   - id: kimi-k2.7-code
     category: llm-unavailable
     reason: "Listed in /v1/models but chat completions return 404 'model or provider not exist' (verified 2026-12-10). Removed from the plugin."
