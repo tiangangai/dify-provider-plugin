@@ -121,8 +121,8 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
 - `gh` is authenticated as `luyulongtg` (admin of `tiangangai`) using the
   workspace-local config directory `.gh-config`; the token has the scopes
   `admin:org`, `gist`, `repo`.
-- Source commits `b29be44`, `eb20609`, `bd0e3ac`, `4e16e98`, `689af57` and the
-  fallback/retry commit are pushed to `tiangangai/dify-provider-plugin` `main`
+- Source commits `b29be44`, `eb20609`, `bd0e3ac`, `4e16e98`, `689af57` and `96542ef`
+  are pushed to `tiangangai/dify-provider-plugin` `main`
   (latest adds fallback_model, max_retries and their tests).
 - Fork: https://github.com/tiangangai/dify-plugins (branch
   `tiangang-ai-0.1.0`); Marketplace PR:
