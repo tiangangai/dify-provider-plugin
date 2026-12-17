@@ -57,6 +57,9 @@ python3 -m unittest discover -s tests -p "test_live_api.py" -v
 | `CHANGELOG.md` | 记录新增模型 |
 | `dist/` | 重新打包（不入库） |
 
+每个模型 YAML 必须包含 `fallback_model` 与 `max_retries` 两个可选参数规则；
+`tests/test_static.py` 的 ST-19 会检查它们。新增模型时直接复用以下模板。
+
 模型 YAML 模板：
 
 ```yaml
@@ -72,6 +75,18 @@ features:
 label:
   en_US: <English label>
   zh_Hans: <中文名称>
+parameter_rules:
+  - name: fallback_model
+    label: {en_US: Fallback model, zh_Hans: 备用模型}
+    type: string
+    required: false
+  - name: max_retries
+    label: {en_US: Max retries, zh_Hans: 最大重试次数}
+    type: int
+    default: 2
+    min: 0
+    max: 3
+    required: false
 ```
 
 本插件只支持 LLM 类型；不要添加 Embedding 或 Rerank 模型。

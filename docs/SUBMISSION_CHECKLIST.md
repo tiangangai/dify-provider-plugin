@@ -1,6 +1,6 @@
 # Marketplace Submission Checklist — tiangang-ai 0.1.0
 
-Status as of 2026-12-15: the package is built and passes all local Marketplace
+Status as of 2026-12-17: the package is built and passes all local Marketplace
 validators. The legal entity and official catalog links in
 [`docs/MODEL_LICENSES.md`](MODEL_LICENSES.md) are filled in, and the GitHub
 organization `tiangangai` is verified for `tiangangaitp.com` and `fanshuic.com`.
@@ -8,7 +8,10 @@ v0.1.0 publishes **14 open-weight LLMs only** (no embedding/rerank, no
 closed-source models).
 The source changes are pushed to `tiangangai/dify-provider-plugin` and the
 Marketplace PR is open: https://github.com/langgenius/dify-plugins/pull/4308 .
-Remaining work is the internal legal sign-off and the Dify end-to-end re-test.
+Remaining work is the internal legal sign-off and reviewer approval. The review
+required the plugin to document what it adds beyond request forwarding under
+curation policy §4; the package now includes per-model fallback and retry
+controls, and the PR description has a corresponding section.
 
 ## 1. Before you submit (human actions)
 
@@ -33,7 +36,8 @@ Remaining work is the internal legal sign-off and the Dify end-to-end re-test.
 - [x] Dify Community Edition 1.20.0 end-to-end test completed on 2026-12-15:
       local install, credential validation, 14 LLM entries, chat, vision
       (Kimi K3), Agent tool calling (Kimi K3.1 Pro + Current Time tool), and
-      Token Plan with all five subscription models. Dify Cloud remains untested.
+      Token Plan with all five subscription models. On 2026-12-17 the fallback
+      path was also tested in the Chatbot debug panel. Dify Cloud remains untested.
 - [x] Commit and push the source repository changes to
       `tiangangai/dify-provider-plugin` `main`:
       - `manifest.yaml` (14 open-weight LLMs, LLM-only permissions, tags)
@@ -48,6 +52,8 @@ Remaining work is the internal legal sign-off and the Dify end-to-end re-test.
       - `docs/MODEL_LICENSES.md` (new)
       - `docs/SUBMISSION_CHECKLIST.md` (new)
       - `.github/marketplace/pr-body-0.1.0.md` (updated)
+      - `models/llm/recovery.py` and `fallback_model` / `max_retries` parameter
+        rules on all 14 models
 - [x] Marketplace PR opened: https://github.com/langgenius/dify-plugins/pull/4308
       (head `tiangangai:tiangang-ai-0.1.0`, one file added). The first CI runs
       are in `action_required` state, awaiting maintainer approval of the
@@ -92,12 +98,12 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
 | Check | Result |
 |---|---|
 | Official `validate-difypkg.py` (dify-marketplace-toolkit) | 0 blocking failures; 4 warning categories explained in PR body |
-| `TIANGANG_SKIP_NETWORK=1 python -m unittest discover -s tests` | 51 tests OK, 13 skipped (live API / prebuilt package) |
-| Live Tiangang API tests (`TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1`, both keys) | 13 tests OK; all 14 models smoke-tested; 5 Token Plan models tested |
-| Dify Community 1.20.0 end-to-end | install, credentials, 14 models, chat, vision, Agent tool call, Token Plan 5 models passed |
+| `TIANGANG_SKIP_NETWORK=1 python -m unittest discover -s tests` | 66 tests OK, 14 skipped (live API / prebuilt package) |
+| Live Tiangang API tests (`TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1`, both keys) | 14 tests OK; all 14 models smoke-tested; 5 Token Plan models tested; Token Plan entitlement fallback passed |
+| Dify Community 1.20.0 end-to-end | install, credentials, 14 models, chat, vision, Agent tool call, Token Plan 5 models, fallback path passed |
 | Governance tag check | tags in controlled vocabulary |
 | Governance packaging rules | 0 blocking, 0 warning |
-| Package contents | 28 files, 24.3 KB, no venv/caches/secrets/binaries |
+| Package contents | 29 files, 40.0 KB, no venv/caches/secrets/binaries |
 
 > Note: `validate-difypkg.py` is local-only; CI on the PR will additionally run
 > PR-template checks, Marketplace duplicate-version checks, and install/upload
@@ -115,14 +121,14 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
 - `gh` is authenticated as `luyulongtg` (admin of `tiangangai`) using the
   workspace-local config directory `.gh-config`; the token has the scopes
   `admin:org`, `gist`, `repo`.
-- Source commits `b29be44`, `eb20609`, `bd0e3ac`, `4e16e98` and `689af57` are
-  pushed to `tiangangai/dify-provider-plugin` `main` (latest covers the Token
-  Plan endpoint documentation/catalog correction).
+- Source commits `b29be44`, `eb20609`, `bd0e3ac`, `4e16e98`, `689af57` and the
+  fallback/retry commit are pushed to `tiangangai/dify-provider-plugin` `main`
+  (latest adds fallback_model, max_retries and their tests).
 - Fork: https://github.com/tiangangai/dify-plugins (branch
   `tiangang-ai-0.1.0`); Marketplace PR:
   https://github.com/langgenius/dify-plugins/pull/4308. The package file in the
-  PR was updated to the fixed build and then to the Token Plan documentation
-  build; PR CI will need re-approval.
+  PR was updated to the fixed build, the Token Plan documentation build, and
+  finally the fallback/retry build; PR CI will need re-approval.
 - The built package lives at
   `dify-provider-plugin/dist/tiangang-ai-0.1.0.difypkg`.
 

@@ -39,6 +39,37 @@ without waiting for a plugin update. All 14 models are available through Token
 API; Token Plan currently serves only `glm-5.3`, `minimax-m2.5`, `kimi-k3.1-pro`,
 `deepseek-v4.1-flash-1017` and `qwen3.8-27b`.
 
+## Beyond request forwarding (curation policy §4)
+
+This plugin adds model-aware routing and resilience; it is not a bare
+OpenAI-compatible forwarder.
+
+- **Routing — per-model fallback.** Every predefined model exposes an optional
+  `fallback_model` parameter. If the primary model fails before producing any
+  output (HTTP 404, 429, 5xx, a connection error, or Token Plan's "not included
+  in your Token Plan subscription" 401), the plugin retries the same request on
+  the fallback model after the primary retries are used up. The fallback is used
+  only if it supports the current request: tool calling when tools are present,
+  vision when messages include images, and enough context length. The settings
+  are implemented in `models/llm/llm.py` (`_candidate_routes`, `_fallback_route`,
+  `_invoke_blocking`, `_invoke_stream`) and `models/llm/recovery.py`.
+- **Resilience — bounded retries with backoff.** Every model also exposes
+  `max_retries` (0–3, default 2). Before output, HTTP 429, 500, 502, 503, 504 and
+  connection failures are retried on the same model with 0.5 s / 1 s / 2 s
+  backoff and a 20 s wait budget. 400, 401, 402, 403, 413, 422 and read timeouts
+  are not retried. The fallback model gets the same retry budget after the
+  primary is exhausted.
+- **Streaming safety.** Once any streaming chunk has been delivered, the plugin
+  never retries or falls back, so output is not duplicated.
+- **Dify-only parameters.** `fallback_model` and `max_retries` are listed in
+  Dify's model parameter form and stripped from the request sent to Tiangang.
+  They are declared on all 14 predefined models.
+
+Service-side context (not implemented by this plugin): Tiangang's platform
+provides unified access to its model lineup and Token Plan monthly quotas,
+usage statistics and team controls in its Workbench. The capabilities claimed
+above are implemented in this plugin.
+
 ## Third-party models: source availability and authorization
 
 The catalog includes third-party models from Moonshot Kimi, DeepSeek, Alibaba
@@ -114,6 +145,11 @@ prompts, conversation history and images uploaded to vision-capable models.
 Nothing is persisted, logged or cached by the plugin. The API key is held in
 memory for the duration of a call and never written to disk.
 
+When `max_retries` or `fallback_model` are configured, a failed request may be
+sent again to the same Tiangang endpoint (another model on that endpoint for a
+fallback). No other host receives it. The plugin logs only the model name and a
+capability/retry reason; it does not log prompts, responses or credentials.
+
 Tool-call support is limited to translating tool definitions and tool call
 results between Dify and the upstream API. The plugin never executes a tool
 itself.
@@ -126,7 +162,7 @@ Package build:
 dify plugin package . -o dist/tiangang-ai-0.1.0.difypkg
 ```
 
-Marketplace package validation (dify-marketplace-toolkit @ main, 2026-12-15):
+Marketplace package validation (dify-marketplace-toolkit @ main, 2026-12-17):
 
 ```bash
 python3 validator/validate-difypkg.py dist/tiangang-ai-0.1.0.difypkg \
@@ -157,7 +193,7 @@ Plugin test suite (static, unit and catalog consistency, Python 3.12):
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests
 ```
 
-Result: 51 tests, OK (13 skipped; skipped cases require a live API key, Token
+Result: 66 tests, OK (14 skipped; skipped cases require a live API key, Token
 Plan key, network, or a prebuilt package).
 
 ## Reviewer notes
@@ -171,6 +207,13 @@ chat via the web app worked (DeepSeek V4.1 Flash and Kimi K3), vision worked
 Pro with the built-in Current Time tool; the tool was invoked and returned the
 current time). A Token Plan credential was also configured with the Token Plan
 base URL, and all five Token Plan models replied correctly through the web app.
+The fallback/retry build was then installed and the fallback path was exercised
+in the same workspace: the Token Plan credential was set as default, the
+Chatbot model was set to `kimi-k3` (not included in Token Plan) with
+`fallback_model=kimi-k3.1-pro` and `max_retries=0` in Model Settings, and
+Debug & Preview returned `ok`. The Dify Model Settings UI shows both the
+Fallback model and Max retries parameters. The app was restored to its previous
+model and the default credential to Token API afterward.
 Dify Cloud was not exercised because the plugin is not published yet. If a Cloud
 check is required before approval, please say so and I will run it and report
 back.
@@ -185,7 +228,10 @@ models. With a Token Plan key, the five models that Token Plan serves
 returned 401 "not included in your Token Plan subscription". The public Token
 Plan `/v1/models` list is broader than a subscription's entitlements, so the
 model catalog follows the published Token Plan model list and marks only those
-five for `token-plan`.
+five for `token-plan`. The live suite now also covers the fallback path: a
+`kimi-k3` request on Token Plan with `fallback_model=kimi-k3.1-pro` succeeds in
+both non-streaming and streaming mode and returns `kimi-k3.1-pro` as the result
+model; the same request without a fallback raises the Token Plan 401.
 
 **`sensitive_capabilities` / `python_safety` warnings.** The flagged
 `requests.post` sites are the two credential-validation calls in
@@ -196,7 +242,9 @@ dictionary, for example `_augment_credentials`, which merges `mode`,
 `context_size` and capability flags derived from each model's declared features
 into the incoming credentials before calling the OpenAI-compatible base class.
 No credential value is logged, serialized or written to disk anywhere in the
-plugin.
+plugin. The new routing helpers return credential dictionaries by design (for
+the selected model) but those values are used only in memory for the immediate
+request and are not serialized or logged.
 
 **`access_domains` warning.** Two of the outbound call sites build their URL from
 the user-supplied base URL at runtime, so static analysis can only extract one of

@@ -53,6 +53,8 @@ python3 scripts/check_model_drift.py
 4. Every model YAML must match `AIModelEntity`; declared `features` must only
    use `tool-call` and `vision`.
    Only LLM models with publicly available weights are published in this plugin.
+   Every model YAML must also include the `fallback_model` and `max_retries`
+   parameter rules (ST-19).
 5. When adding or removing a model, update all of:
    - `model-catalog/models.yaml`
    - `models/llm/<model>.yaml`

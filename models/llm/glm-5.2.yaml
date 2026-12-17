@@ -9,3 +9,26 @@ features:
 label:
   en_US: GLM 5.2
   zh_Hans: GLM 5.2
+
+parameter_rules:
+  - name: fallback_model
+    label:
+      en_US: Fallback model
+      zh_Hans: 备用模型
+    type: string
+    help:
+      en_US: Optional Tiangang model ID. If this model fails before producing output (404, 429, 500, 502, 503, 504, a connection error, or a Token Plan subscription error), the plugin retries the request on this model. The fallback must support the request's tools, images and context length.
+      zh_Hans: 可选的天罡模型 ID。当前模型在输出任何内容前失败时（404、429、500、502、503、504、连接错误或 Token Plan 订阅限制），插件会改用此模型重试；备用模型必须支持本次请求的工具、图片和上下文长度。
+    required: false
+  - name: max_retries
+    label:
+      en_US: Max retries
+      zh_Hans: 最大重试次数
+    type: int
+    help:
+      en_US: How many times to retry this model after 429, 500, 502, 503, 504 or a connection failure. Defaults to 2, maximum 3. No retries after a stream has produced output.
+      zh_Hans: 同一模型遇到 429、500、502、503、504 或连接失败时最多重试的次数。默认 2，最大 3；流式响应一旦产生输出就不再重试。
+    required: false
+    default: 2
+    min: 0
+    max: 3

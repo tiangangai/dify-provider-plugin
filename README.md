@@ -41,6 +41,31 @@ Tiangang AI offers two products — choose the one you subscribed to:
 Token Plan currently supports only: `kimi-k3.1-pro`, `deepseek-v4.1-flash-1017`, `qwen3.8-27b`, `glm-5.3` and `minimax-m2.5`.
 All other listed models are available through Token API only.
 
+## Fallback and retries
+
+Every predefined model accepts two optional parameters in Dify's model settings:
+
+- **Fallback model** (`fallback_model`) — another Tiangang model ID. If the
+  selected model fails before it produces any output, the plugin retries the
+  request on the fallback model. Fallback uses the same API key and Base URL.
+- **Max retries** (`max_retries`) — 0–3, default 2. Retries the same model after
+  HTTP 429, 500, 502, 503, 504 or a connection failure, with a 0.5 s / 1 s / 2 s
+  backoff. The same limit applies to the fallback model after the primary model
+  is exhausted.
+
+Before switching models, the plugin checks that the fallback supports the
+request: tool calling when tools are present, image input when the messages
+contain images, and enough context length for the prompt (plus `max_tokens`
+when supplied). Unknown or incompatible fallback models are skipped with a
+warning.
+
+HTTP 404 and the Token Plan "not included in your Token Plan subscription" 401
+go straight to the fallback model without retrying the primary model. Requests
+are not retried after HTTP 400, 401, 402, 403, 413, 422 or a read timeout.
+Once a streaming response has produced any chunk, neither retrying nor fallback
+is attempted, so output is never duplicated. These two settings are handled by
+the plugin and are not forwarded to the Tiangang API.
+
 ## Configuration
 
 1. Install this plugin in Dify Marketplace.
@@ -49,6 +74,7 @@ All other listed models are available through Token API only.
 4. Paste your **API Key** and confirm the **Base URL** matches your product (Token API vs Token Plan).
 5. Click **Save** — the plugin will validate your credentials automatically.
 6. Pre-configured models will appear in the model selector across Dify (chat, agent, workflow, etc.).
+   Open **Model Settings** to set the optional Fallback model and Max retries parameters.
 
 ## Getting an API Key
 

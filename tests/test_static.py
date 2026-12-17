@@ -144,6 +144,20 @@ class TestModelDeclarations(unittest.TestCase):
         llm_position = load_position(LLM_DIR)
         self.assertEqual(llm_position[0], "kimi-k3")
 
+    def test_st19_recovery_parameter_rules_present(self):
+        for doc in self.llm_docs.values():
+            rules = {rule["name"]: rule for rule in doc.get("parameter_rules", [])}
+            with self.subTest(model=doc["model"]):
+                self.assertIn("fallback_model", rules)
+                self.assertIn("max_retries", rules)
+                self.assertEqual(rules["fallback_model"]["type"], "string")
+                self.assertFalse(rules["fallback_model"]["required"])
+                self.assertEqual(rules["max_retries"]["type"], "int")
+                self.assertEqual(rules["max_retries"]["default"], 2)
+                self.assertEqual(rules["max_retries"]["min"], 0)
+                self.assertEqual(rules["max_retries"]["max"], 3)
+                self.assertFalse(rules["max_retries"]["required"])
+
     @unittest.skipUnless(sdk_available(), "dify_plugin SDK not installed")
     def test_st14_declarations_parse_with_real_sdk(self):
         from dify_plugin.entities.model import AIModelEntity

@@ -24,8 +24,8 @@ created_at: "2026-10-08T00:00:00Z"
 author: tiangangai
 author_email: support@fanshuic.com
 description:
-  en_US: Tiangang AI — China's leading third-party AI industry platform. Access 14 open-weight LLMs (Kimi, DeepSeek, Qwen, GLM, MiniMax), pre-configured for Dify. All 14 are on Token API; Token Plan currently serves a five-model subset.
-  zh_Hans: 天罡智算 — 国内领先的开放第三方 AI 产业生态市场。预置 14 款开放权重前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax），开箱即用。14 款均支持 Token API，Token Plan 目前支持其中 5 款。
+  en_US: Tiangang AI — China's leading third-party AI industry platform. Access 14 open-weight LLMs (Kimi, DeepSeek, Qwen, GLM, MiniMax), pre-configured for Dify, with per-model fallback and retries. All 14 are on Token API; Token Plan currently serves a five-model subset.
+  zh_Hans: 天罡智算 — 国内领先的开放第三方 AI 产业生态市场。预置 14 款开放权重前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax），开箱即用，支持模型级 fallback 与重试。14 款均支持 Token API，Token Plan 目前支持其中 5 款。
 icon: icon.png
 label:
   en_US: Tiangang AI

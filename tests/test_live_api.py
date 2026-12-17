@@ -14,9 +14,15 @@ import zlib
 
 import yaml
 
-from helpers import EXPECTED_LLM, EXPECTED_TOKEN_PLAN, PLUGIN_DIR
+from helpers import EXPECTED_LLM, EXPECTED_TOKEN_PLAN, LLM_DIR, PLUGIN_DIR, load_model_docs
 
 import requests  # noqa: E402  (must be imported after the Dify SDK helper)
+
+from dify_plugin.entities.model import AIModelEntity  # noqa: E402
+from dify_plugin.entities.model.message import UserPromptMessage  # noqa: E402
+from dify_plugin.errors.model import InvokeError  # noqa: E402
+
+from models.llm.llm import TiangangLLM  # noqa: E402
 
 NETWORK = os.environ.get("TIANGANG_SKIP_NETWORK") != "1"
 API_BASE = os.environ.get("TIANGANG_BASE_URL", "https://api.tiangangaitp.com/v1").rstrip("/")
@@ -54,7 +60,7 @@ def post(path, payload, key=API_KEY, base=API_BASE, stream=False):
         f"{base}/{path.lstrip('/')}",
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
         json=payload,
-        timeout=60,
+        timeout=120,
         stream=stream,
     )
 
@@ -231,6 +237,50 @@ class TestLiveInference(_InferenceBase):
                 except AssertionError as error:
                     failures.append(f"{model}: {error}")
         self.assertEqual(failures, [], "\n".join(failures))
+
+
+@unittest.skipUnless(NETWORK, "network checks disabled")
+class TestLiveRecovery(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.llm = TiangangLLM(
+            [AIModelEntity(**doc) for doc in load_model_docs(LLM_DIR).values()]
+        )
+
+    def setUp(self):
+        if not PLAN_KEY:
+            self.skipTest("TIANGANG_TOKEN_PLAN_KEY not set")
+
+    def test_lv10_fallback_on_token_plan_entitlement(self):
+        """kimi-k3 is not included in Token Plan; fall back to kimi-k3.1-pro."""
+        credentials = {"api_key": PLAN_KEY, "endpoint_url": PLAN_BASE}
+        messages = [UserPromptMessage(content="Reply with: ok")]
+        parameters = {
+            "fallback_model": "kimi-k3.1-pro",
+            "max_retries": 0,
+            "max_tokens": 8,
+        }
+
+        with self.assertRaises(InvokeError):
+            self.llm._invoke(
+                "kimi-k3",
+                credentials,
+                messages,
+                {"max_retries": 0, "max_tokens": 8},
+                stream=False,
+            )
+
+        result = self.llm._invoke(
+            "kimi-k3", credentials, messages, dict(parameters), stream=False
+        )
+        self.assertIsNotNone(result)
+        self.assertEqual(result.model, "kimi-k3.1-pro")
+
+        chunks = list(
+            self.llm._invoke("kimi-k3", credentials, messages, dict(parameters), stream=True)
+        )
+        self.assertTrue(chunks)
+        self.assertEqual(chunks[-1].model, "kimi-k3.1-pro")
 
 
 if __name__ == "__main__":

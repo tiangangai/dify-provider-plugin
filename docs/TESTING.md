@@ -66,6 +66,7 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 | ST-16 | 包内容完整 | 必需文件齐全；包内 `models/llm/*.yaml` 为 14 + `_position.yaml` |
 | ST-17 | 包与源码同步 | `manifest.yaml`、`main.py`、`llm.py`、`provider/tiangang.py` 与磁盘一致 |
 | ST-18 | 包体大小 | 小于 50 MB |
+| ST-19 | fallback / retry 参数声明 | 14 个模型都有 `fallback_model`（string，可选）与 `max_retries`（int，0–3，默认 2） |
 
 ### B. 单元测试（自动，Mock HTTP）
 
@@ -85,6 +86,8 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 | UT-12 | 凭证校验：网络异常 | 友好报错，不抛原始栈 |
 | UT-13 | Base URL 归一化 | 无 `/v1` 自动补；尾部斜杠不重复 |
 | UT-14 | 凭证校验请求成本 | 使用轻量模型、`max_tokens=1` |
+| UT-15 | fallback / retry 参数与错误分类 | 插件参数不发送上游；429/5xx/连接失败重试，404 与 Token Plan 401 走 fallback，400/401/413/422/读超时不重试 |
+| UT-16 | fallback / retry 行为（`test_recovery.py`，13 项） | 重试成功、重试耗尽后 fallback、流式已输出不回退、工具/视觉/上下文不兼容时跳过、fallback 参数与凭证正确 |
 
 ### C. 线上契约（自动，免 Key）
 
@@ -108,6 +111,7 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 | LV-07 | Token Plan 端点 chat | 200 |
 | LV-08 | 视觉输入（可选） | 能描述测试图片 |
 | LV-09 | 14 模型全量冒烟 | 每个模型 1 次、`max_tokens=8`，全部 200 |
+| LV-10 | Token Plan 401 fallback | `kimi-k3` + `fallback_model=kimi-k3.1-pro`，非流式与流式均成功（返回结果 model 为 fallback） |
 
 ### E. Dify 端到端（需人工配合）
 
@@ -123,15 +127,16 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 | E2E-08 | 自定义模型 | 添加模型 ID 后可用 |
 | E2E-09 | 错误 Key | 前端提示可读，不出现 Python 栈 |
 | E2E-10 | 卸载重装/升级 | 凭证与模型列表恢复 |
+| E2E-11 | fallback 参数 | Model Settings 显示 Fallback model / Max retries；Token Plan 下 Kimi K3 使用 `fallback_model=kimi-k3.1-pro` 可正常回答 |
 
-## 当前版本回归结果（2026-12-15）
+## 当前版本回归结果（2026-12-17）
 
 ```bash
 python3 scripts/validate_model_catalog.py
 # Catalog OK: 14 models (14 llm), 14 ignored entries
 
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests
-# Ran 51 tests — OK (skipped=13，网络/实时/预构建包相关用例按环境跳过)
+# Ran 66 tests — OK (skipped=14，网络/实时/预构建包相关用例按环境跳过)
 
 python3 ../toolkit/validator/validate-difypkg.py \
   dist/tiangang-ai-0.1.0.difypkg --toolkit-dir ../toolkit \
@@ -140,7 +145,7 @@ python3 ../toolkit/validator/validate-difypkg.py \
 # Blocking failures: 0
 ```
 
-打包产物（`dist/tiangang-ai-0.1.0.difypkg`）：28 个文件，约 24.3 KB，含 14 个模型 yaml + `_position.yaml`，不含 Embedding / Rerank，也不含缓存、虚拟环境或密钥。
+打包产物（`dist/tiangang-ai-0.1.0.difypkg`）：29 个文件，约 40.0 KB，含 14 个模型 yaml + `_position.yaml` + `models/llm/recovery.py`，不含 Embedding / Rerank，也不含缓存、虚拟环境或密钥。
 
 ### 上游 live API 回归（2026-12-15）
 
@@ -148,10 +153,10 @@ python3 ../toolkit/validator/validate-difypkg.py \
 TIANGANG_API_KEY=<Token API key> TIANGANG_TOKEN_PLAN_KEY=<Token Plan key> \
 TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1 \
   python -m unittest discover -s tests -p "test_live_api.py" -v
-# Ran 13 tests — OK
+# Ran 14 tests — OK
 ```
 
-结果：Token API / Token Plan 契约、14 个模型可达性、非流式与流式 chat、工具调用、参数透传、非法 Key/模型、视觉输入均通过；Token Plan 5 个模型均通过 chat 契约测试。线上新增的 `MiniMax-M4` 不在当前确认清单中，未收录。
+结果：Token API / Token Plan 契约、14 个模型可达性、非流式与流式 chat、工具调用、参数透传、非法 Key/模型、视觉输入均通过；Token Plan 5 个模型均通过 chat 契约测试；LV-10 通过真实 Token Plan 401 触发 fallback，并在流式与非流式下成功返回 `kimi-k3.1-pro` 的结果。线上新增的 `MiniMax-M4` 不在当前确认清单中，未收录。
 
 ### Dify Community 1.20.0 端到端实测（2026-12-15）
 
@@ -165,6 +170,7 @@ TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1 \
 - Agent 工具调用：`kimi-k3.1-pro` + 内置 `Current Time` 工具，成功调用并返回当前时间；
 - 问题与修复：首次 Dify Agent 测试中预定义模型没有把 `function_calling_type` 标记传给 OAICompat 基类，导致不发送 `tools`；已在 `models/llm/llm.py` 从模型 `features` 自动补齐 `function_calling_type` / `vision_support`，并增加单元测试，重新打包后在 Dify 1.20.0 回归通过。
 - Token Plan：另外配置了一个 Token Plan 凭证（Base URL 为 `https://token-plan.tiangangaitp.com/v1`）并设为默认；`glm-5.3`、`minimax-m2.5`、`kimi-k3.1-pro`、`deepseek-v4.1-flash-1017`、`qwen3.8-27b` 五个模型在 Chatbot Web App 中均正常回答。Token Plan API 对另外 9 个模型返回 401 `not included in your Token Plan subscription`；测试后已将默认凭证恢复为 Token API。
+- Fallback（2026-12-17 补充）：默认凭证设为 Token Plan，把测试 Chatbot 的模型改为 `kimi-k3`（Token Plan 不包含），在模型设置中保存 `fallback_model=kimi-k3.1-pro`、`max_retries=0`；Debug & Preview 成功返回 `ok`。Model Settings 中可见 Fallback model 与 Max retries 两个参数。测试后已恢复默认凭证为 Token API，并把 app 模型恢复为 DeepSeek V4.1 Flash 1017。
 
 Dify Cloud 未测试；自定义模型路径未做端到端测试。
 
@@ -173,3 +179,4 @@ Dify Cloud 未测试；自定义模型路径未做端到端测试。
 - Dify Cloud 未测试；2026-12-10 的 Dify 1.17.1 记录对应旧的 22 模型版本，已被本次 14 模型版本的 Dify 1.20.0 结果取代。
 - Token Plan 目前仅支持 5 个模型（三个套餐档位相同）；其余模型使用 Token API。模型目录的 `endpoints` 已按此标注。
 - Dify 中的自定义模型路径尚未做端到端验证。
+- Fallback / retry 参数仅对 14 个预定义模型提供；自定义模型路径没有这两个参数。重试使用固定 0.5/1/2 秒退避，不读取服务器的 `Retry-After`；流式已输出后不重试、不回退。

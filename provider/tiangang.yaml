@@ -9,11 +9,13 @@ description:
     All 14 models are available via Token API (pay-per-call).
     Token Plan (subscription) currently serves five models: glm-5.3, minimax-m2.5,
     kimi-k3.1-pro, deepseek-v4.1-flash-1017 and qwen3.8-27b.
+    Every model also supports an optional fallback model and retry limit.
   zh_Hans: |
     天罡智算是国内领先的开放第三方 AI 产业生态市场。
     预置 14 款开放权重前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax）。
     14 款模型均支持 Token API（按量计费）；Token Plan（套餐订阅）目前支持
     glm-5.3、minimax-m2.5、kimi-k3.1-pro、deepseek-v4.1-flash-1017、qwen3.8-27b。
+    每个模型还可选配备用模型和最大重试次数。
 
 icon_small:
   en_US: icon_s_en.svg

@@ -1,6 +1,6 @@
 # Privacy Policy — Tiangang AI Dify Plugin
 
-**Last updated: 2026-12-15**
+**Last updated: 2026-12-17**
 
 ## What this plugin does
 
@@ -24,6 +24,14 @@ All user content (prompts, conversation history, images uploaded to vision model
 - `https://token-plan.tiangangaitp.com/v1` (Token Plan)
 
 These are the only external endpoints the plugin communicates with.
+
+## Retries and fallback
+
+If you configure `max_retries` or a `fallback_model`, the plugin may resend the
+same request (including prompt content and images) after a transient failure.
+Retries use the same Tiangang endpoint; fallback uses another Tiangang model on
+that same endpoint. No other host receives the request. The plugin does not
+store retry counters, prompts or responses.
 
 ## What this plugin does NOT do
 
