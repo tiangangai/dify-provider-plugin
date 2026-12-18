@@ -1,17 +1,20 @@
 # Marketplace Submission Checklist — tiangang-ai 0.1.0
 
-Status as of 2026-12-17: the package is built and passes all local Marketplace
+Status as of 2026-12-18: the package is built and passes all local Marketplace
 validators. The legal entity and official catalog links in
 [`docs/MODEL_LICENSES.md`](MODEL_LICENSES.md) are filled in, and the GitHub
 organization `tiangangai` is verified for `tiangangaitp.com` and `fanshuic.com`.
 v0.1.0 publishes **14 open-weight LLMs only** (no embedding/rerank, no
 closed-source models).
 The source changes are pushed to `tiangangai/dify-provider-plugin` and the
-Marketplace PR is open: https://github.com/langgenius/dify-plugins/pull/4308 .
-Remaining work is the internal legal sign-off and reviewer approval. The review
-required the plugin to document what it adds beyond request forwarding under
-curation policy §4; the package now includes per-model fallback and retry
-controls, and the PR description has a corresponding section.
+Marketplace PR was approved and merged on 2026-12-18 (merge commit
+`c3bbeb91751f920fd0b588cb23c8b44b1eea77a2`):
+https://github.com/langgenius/dify-plugins/pull/4308 . The listing is live at
+https://marketplace.dify.ai/plugin/tiangangai/tiangang-ai . The remaining
+checklist items are company-side legal sign-off and the optional Dify Cloud
+test; Marketplace publication is complete. The approved review confirms the
+plugin-level `fallback_model` routing and bounded `max_retries` address the
+curation policy §4 hold.
 
 ## 1. Before you submit (human actions)
 
@@ -55,11 +58,13 @@ controls, and the PR description has a corresponding section.
       - `models/llm/recovery.py` and `fallback_model` / `max_retries` parameter
         rules on all 14 models
 - [x] Marketplace PR opened: https://github.com/langgenius/dify-plugins/pull/4308
-      (head `tiangangai:tiangang-ai-0.1.0`, one file added). The first CI runs
-      are in `action_required` state, awaiting maintainer approval of the
-      first-time contributor's workflows. The package file and PR body were
-      updated on 2026-12-15 after the Dify Agent tool-calling fix and again
-      after the Token Plan endpoint metadata/documentation correction.
+      (head `tiangangai:tiangang-ai-0.1.0`, one file added). crazywoola approved
+      the final head `afb5ae05` on 2026-12-18 and merged it as
+      `c3bbeb91751f920fd0b588cb23c8b44b1eea77a2`; the plugin is listed at
+      https://marketplace.dify.ai/plugin/tiangangai/tiangang-ai . The package
+      file and PR body were updated on 2026-12-15 after the Dify Agent
+      tool-calling fix, after the Token Plan correction, and on 2026-12-17
+      with fallback/retry support.
 
 ## 2. Rebuild the package (only if the source changed)
 
@@ -123,12 +128,16 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | grep -E "venv|__pycache__|\.pyc|\.DS_S
   `admin:org`, `gist`, `repo`.
 - Source commits `b29be44`, `eb20609`, `bd0e3ac`, `4e16e98`, `689af57` and `96542ef`
   are pushed to `tiangangai/dify-provider-plugin` `main`
-  (latest adds fallback_model, max_retries and their tests).
+  (latest adds fallback_model, max_retries and their tests), followed by
+  `5cb146f` (checklist update) and the post-merge status commit.
 - Fork: https://github.com/tiangangai/dify-plugins (branch
   `tiangang-ai-0.1.0`); Marketplace PR:
-  https://github.com/langgenius/dify-plugins/pull/4308. The package file in the
-  PR was updated to the fixed build, the Token Plan documentation build, and
-  finally the fallback/retry build; PR CI will need re-approval.
+  https://github.com/langgenius/dify-plugins/pull/4308 — **MERGED** on
+  2026-12-18 by crazywoola (merge commit `c3bbeb9`).
+- Marketplace listing (v0.1.0):
+  https://marketplace.dify.ai/plugin/tiangangai/tiangang-ai
+- The `v0.1.0` git tag was corrected to point to the final released source
+  state (it previously pointed at the earlier 20-model/embedding draft).
 - The built package lives at
   `dify-provider-plugin/dist/tiangang-ai-0.1.0.difypkg`.
 
