@@ -2,6 +2,14 @@
 
 A Dify Community plugin that brings Tiangang AI's frontier model lineup directly into your Dify workspace — no manual OpenAI endpoint configuration required.
 
+## What's new in 0.1.1
+
+- Replaced the offlined `qwen3.8-27b` with `deepseek-v4.1-flash-1214`
+  (1M context, tool calling, vision).
+- Among the 14 catalog models, Token Plan currently serves `kimi-k3.1-pro`
+  and `deepseek-v4.1-flash-1214`; the rest use Token API.
+- Credential validation now uses `kimi-k3.1-pro`.
+
 ## What is Tiangang AI?
 
 Tiangang AI is China's leading third-party AI industry platform, aggregating top-tier models from Kimi, DeepSeek, Alibaba Qwen, Zhipu GLM, and MiniMax on unified OpenAI-compatible endpoints.
@@ -109,11 +117,11 @@ python3 scripts/validate_model_catalog.py
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests -v
 
 # Live API tests (requires TIANGANG_API_KEY; Token Plan tests also need TIANGANG_TOKEN_PLAN_KEY)
-TIANGANG_API_KEY=... TIANGANG_TOKEN_PLAN_KEY=... \
+TIANGANG_API_KEY=your-api-key TIANGANG_TOKEN_PLAN_KEY=your-token-plan-key \
   python3 -m unittest discover -s tests -p "test_live_api.py" -v
 
 # Compare the live model lists with the catalog (both /v1/models endpoints require keys)
-TIANGANG_API_KEY=... TIANGANG_TOKEN_PLAN_KEY=... \
+TIANGANG_API_KEY=your-api-key TIANGANG_TOKEN_PLAN_KEY=your-token-plan-key \
   python3 scripts/check_model_drift.py
 
 # Build dist/tiangang-ai-<version>.difypkg

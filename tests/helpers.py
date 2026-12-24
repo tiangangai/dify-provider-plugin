@@ -18,7 +18,7 @@ except ImportError:  # pragma: no cover - SDK is a test dependency
 PLUGIN_DIR = Path(__file__).resolve().parents[1]
 MODELS_DIR = PLUGIN_DIR / "models"
 LLM_DIR = MODELS_DIR / "llm"
-PACKAGE = PLUGIN_DIR / "dist" / "tiangang-ai-0.1.0.difypkg"
+PACKAGE = PLUGIN_DIR / "dist" / "tiangang-ai-0.1.1.difypkg"
 
 if str(PLUGIN_DIR) not in sys.path:
     sys.path.insert(0, str(PLUGIN_DIR))

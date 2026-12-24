@@ -4,7 +4,7 @@ updated_at: "2026-12-24"
 # Source of truth for Tiangang MaaS models exposed by our integrations.
 # Keep this file in sync with the plugin model declarations; the test suite
 # fails when the two drift apart.
-# v0.1.0 publishes only the 14 models confirmed by the product owner as
+# v0.1.1 publishes only the 14 models confirmed by the product owner as
 # open-weight (publicly downloadable weights). Do not add closed-source models.
 # Token Plan entitlement was re-verified on 2026-12-24. The authenticated
 # Token Plan /models list matches the subscription: among the 14 active models,
@@ -181,7 +181,7 @@ models:
 # Live IDs that are intentionally not exposed as plugin models.
 # exact `id` matches take precedence; `prefix` matches any ID starting with it.
 ignored:
-  # v0.1.0 publishes only confirmed open-weight LLMs. The IDs below are still
+  # v0.1.1 publishes only confirmed open-weight LLMs. The IDs below are still
   # served by Tiangang for other integrations but are intentionally excluded
   # from this plugin.
   - id: qwen3.8-27b
@@ -189,28 +189,28 @@ ignored:
     reason: "Offline upstream as of 2026-12-24; removed from the plugin. /v1/models still lists it, but chat returns 502/503 (no available provider)."
   - id: kimi-k3.1-pro-highspeed
     category: other
-    reason: "Excluded from v0.1.0: not in the product owner's confirmed open-weight list; the K3.1 Pro weights are published, but Highspeed is a separate serving variant."
+    reason: "Excluded from v0.1.1: not in the product owner's confirmed open-weight list; the K3.1 Pro weights are published, but Highspeed is a separate serving variant."
   - id: qwen4-max
     category: other
-    reason: "Excluded from v0.1.0: closed-source flagship, no public weights."
+    reason: "Excluded from v0.1.1: closed-source flagship, no public weights."
   - id: qwen3.8-max
     category: other
-    reason: "Excluded from v0.1.0: not in the confirmed open-weight list; hosted API capabilities differ from the downloadable weights."
+    reason: "Excluded from v0.1.1: not in the confirmed open-weight list; hosted API capabilities differ from the downloadable weights."
   - id: qwen3.7-max
     category: other
-    reason: "Excluded from v0.1.0: closed-source model, no public checkpoints."
+    reason: "Excluded from v0.1.1: closed-source model, no public checkpoints."
   - id: qwen3.7-plus
     category: other
-    reason: "Excluded from v0.1.0: closed-source model, no public checkpoints."
+    reason: "Excluded from v0.1.1: closed-source model, no public checkpoints."
   - id: qwen3.7-text-embedding
     category: other
-    reason: "Excluded from v0.1.0: embedding model, API-only, no public weights."
+    reason: "Excluded from v0.1.1: embedding model, API-only, no public weights."
   - id: qwen3-rerank
     category: other
-    reason: "Excluded from v0.1.0: rerank model, hosted API without public weights."
+    reason: "Excluded from v0.1.1: rerank model, hosted API without public weights."
   - id: glm-5.4
     category: other
-    reason: "Excluded from v0.1.0: weights not published as of 2026-12-15."
+    reason: "Excluded from v0.1.1: weights not published as of 2026-12-15."
   - id: kimi-k2.7-code
     category: llm-unavailable
     reason: "Listed in /v1/models but chat completions return 404 'model or provider not exist' (verified 2026-12-10). Removed from the plugin."

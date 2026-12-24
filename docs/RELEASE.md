@@ -40,7 +40,7 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 打包后抽查：
 
 ```bash
-unzip -l dist/tiangang-ai-0.1.0.difypkg | \
+unzip -l dist/tiangang-ai-0.1.1.difypkg | \
   grep -E "__pycache__|\.pyc|\.DS_Store|\.env|\.git/"
 ```
 
@@ -51,7 +51,7 @@ unzip -l dist/tiangang-ai-0.1.0.difypkg | \
 1. Fork `langgenius/dify-plugins`。
 2. 新建目录 `<author>/<plugin-name>/`，只提交一个文件：
    `<author>/<plugin-name>/<plugin-name>-<version>.difypkg`
-   本插件为 `tiangangai/tiangang-ai/tiangang-ai-0.1.0.difypkg`。
+   本插件为 `tiangangai/tiangang-ai/tiangang-ai-0.1.1.difypkg`。
 3. PR 描述必须包含：
    - 插件用途与能力范围
    - 风险等级与理由（本插件为 Medium）
