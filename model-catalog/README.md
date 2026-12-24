@@ -34,10 +34,10 @@ model-catalog/
 | `source` | Optional vendor documentation URL |
 | `notes` | Optional caveats (for example, minimum image size) |
 
-The public Token Plan `/v1/models` endpoint is not subscription-scoped: it
-returns models that any Token Plan tier may serve. `endpoints` in this catalog
-follows the product's published Token Plan model list, so only the five models
-currently offered by Token Plan are marked with `token-plan`.
+The authenticated Token Plan `/v1/models` endpoint returns the models available
+to that subscription (verified 2026-12-24). `endpoints` in this catalog follows
+live chat access: among the active models, `kimi-k3.1-pro` and
+`deepseek-v4.1-flash-1214` are currently marked with `token-plan`.
 
 ## Adding a model
 

@@ -30,6 +30,9 @@ jobs:
       - name: Check model drift
         id: drift
         continue-on-error: true
+        env:
+          TIANGANG_API_KEY: ${{ secrets.TIANGANG_API_KEY }}
+          TIANGANG_TOKEN_PLAN_KEY: ${{ secrets.TIANGANG_TOKEN_PLAN_KEY }}
         run: python scripts/check_model_drift.py --report drift.md --fail-on-drift
 
       - name: Open or update tracking issue

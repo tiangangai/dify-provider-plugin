@@ -1,8 +1,9 @@
 """C/D. Live checks against the Tiangang API.
 
-C (contract) runs without credentials. D (inference) is skipped unless
-TIANGANG_API_KEY is set, and defaults to a single model with max_tokens=8 to
-keep cost negligible. Set TIANGANG_LIVE_MODELS=all for the 14-model smoke run.
+C (contract) needs both product API keys because /v1/models requires
+authentication. D (inference) is skipped unless TIANGANG_API_KEY is set, and
+defaults to a single model with max_tokens=8 to keep cost negligible. Set
+TIANGANG_LIVE_MODELS=all for the 14-model smoke run.
 """
 
 import base64
@@ -29,7 +30,7 @@ API_BASE = os.environ.get("TIANGANG_BASE_URL", "https://api.tiangangaitp.com/v1"
 PLAN_BASE = "https://token-plan.tiangangaitp.com/v1"
 API_KEY = os.environ.get("TIANGANG_API_KEY")
 PLAN_KEY = os.environ.get("TIANGANG_TOKEN_PLAN_KEY")
-DEFAULT_MODEL = os.environ.get("TIANGANG_LIVE_MODEL", "qwen3.8-27b")
+DEFAULT_MODEL = os.environ.get("TIANGANG_LIVE_MODEL", "deepseek-v4-flash")
 LIVE_MODELS = os.environ.get("TIANGANG_LIVE_MODELS", DEFAULT_MODEL)
 
 
@@ -49,8 +50,12 @@ def _red_png(width=8, height=8):
     )
 
 
-def fetch_models(base):
-    response = requests.get(f"{base}/models", timeout=20)
+def fetch_models(base, key):
+    response = requests.get(
+        f"{base}/models",
+        headers={"Authorization": f"Bearer {key}"},
+        timeout=20,
+    )
     response.raise_for_status()
     return {item["id"] for item in response.json().get("data", [])}
 
@@ -69,12 +74,16 @@ def post(path, payload, key=API_KEY, base=API_BASE, stream=False):
 class TestLiveContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.api_models = fetch_models(API_BASE)
-        cls.plan_models = fetch_models(PLAN_BASE)
+        if not API_KEY or not PLAN_KEY:
+            raise unittest.SkipTest(
+                "TIANGANG_API_KEY and TIANGANG_TOKEN_PLAN_KEY required for /v1/models contract checks"
+            )
+        cls.api_models = fetch_models(API_BASE, API_KEY)
+        cls.plan_models = fetch_models(PLAN_BASE, PLAN_KEY)
 
     def test_api01_model_endpoints_reachable(self):
         self.assertGreater(len(self.api_models), 10)
-        self.assertGreater(len(self.plan_models), 10)
+        self.assertGreater(len(self.plan_models), 0)
 
     def test_api02_predefined_llms_on_token_api(self):
         missing = sorted(EXPECTED_LLM - self.api_models)

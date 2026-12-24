@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import sys
 from pathlib import Path
 
@@ -15,10 +16,13 @@ DEFAULT_CATALOG = Path(__file__).resolve().parents[1] / "model-catalog" / "model
 USER_AGENT = "tiangang-model-drift/1.0"
 
 
-def fetch_models(base_url: str, timeout: int) -> set[str]:
+def fetch_models(base_url: str, timeout: int, api_key: str | None = None) -> set[str]:
+    headers = {"User-Agent": USER_AGENT}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
     response = requests.get(
         f"{base_url.rstrip('/')}/models",
-        headers={"User-Agent": USER_AGENT},
+        headers=headers,
         timeout=timeout,
     )
     response.raise_for_status()
@@ -63,11 +67,10 @@ def build_report(data: dict, api_models: set[str], plan_models: set[str]) -> tup
         for model in active_models
         if "token-plan" in model.get("endpoints", []) and model["id"] not in plan_models
     }
-    # The public Token Plan /models list is not subscription-scoped: it returns
-    # every model that any Token Plan tier may serve, while a given subscription
-    # is limited to its published model list. Keep this as information rather
-    # than drift so endpoint declarations can follow the published plan list.
-    plan_list_extra = {
+    # As of 2026-12-24 the authenticated Token Plan /models response is scoped
+    # to the subscription. An active catalog model that appears there without
+    # being marked token-plan is therefore drift too.
+    unmarked_plan = {
         model["id"]
         for model in active_models
         if "token-plan" not in model.get("endpoints", []) and model["id"] in plan_models
@@ -79,7 +82,7 @@ def build_report(data: dict, api_models: set[str], plan_models: set[str]) -> tup
         "",
         f"- Generated: {generated_at}",
         f"- Token API: {len(api_models)} models (`{endpoints['token-api']}`)",
-        f"- Token Plan: {len(plan_models)} models (`{endpoints['token-plan']}`; public list, not subscription-scoped)",
+        f"- Token Plan: {len(plan_models)} models (`{endpoints['token-plan']}`; authenticated subscription list)",
         f"- Catalog: {len(active_models)} active models, {len(ignored)} ignored entries",
         "",
     ]
@@ -114,12 +117,12 @@ def build_report(data: dict, api_models: set[str], plan_models: set[str]) -> tup
         "catalog declares Token Plan availability but the live list does not contain it",
     )
     section(
-        "Token Plan /models entries not marked token-plan",
-        plan_list_extra,
-        "informational only: the Token Plan /models list is not subscription-scoped; confirm the published plan list before changing endpoints",
+        "Catalog models in Token Plan but not marked token-plan",
+        unmarked_plan,
+        "add token-plan to the model endpoints after verifying chat access",
     )
 
-    drift = bool(new_api or new_plan_only or missing_api or missing_plan)
+    drift = bool(new_api or new_plan_only or missing_api or missing_plan or unmarked_plan)
     lines.extend(
         [
             "## Result",
@@ -137,6 +140,16 @@ def main() -> int:
     parser.add_argument("--report", help="write the markdown report to this path")
     parser.add_argument("--timeout", type=int, default=20, help="HTTP timeout in seconds")
     parser.add_argument(
+        "--token-api-key",
+        default=os.environ.get("TIANGANG_API_KEY"),
+        help="Token API key for /v1/models (default: $TIANGANG_API_KEY)",
+    )
+    parser.add_argument(
+        "--token-plan-key",
+        default=os.environ.get("TIANGANG_TOKEN_PLAN_KEY"),
+        help="Token Plan key for /v1/models (default: $TIANGANG_TOKEN_PLAN_KEY)",
+    )
+    parser.add_argument(
         "--fail-on-drift",
         action="store_true",
         help="exit with status 1 when drift is detected",
@@ -148,10 +161,32 @@ def main() -> int:
         print(f"catalog not found: {catalog_path}", file=sys.stderr)
         return 2
 
+    api_key = (args.token_api_key or "").strip()
+    plan_key = (args.token_plan_key or "").strip()
+    if not api_key or not plan_key:
+        missing = []
+        if not api_key:
+            missing.append("TIANGANG_API_KEY")
+        if not plan_key:
+            missing.append("TIANGANG_TOKEN_PLAN_KEY")
+        message = "missing API key(s) for /v1/models: " + ", ".join(missing)
+        print(message, file=sys.stderr)
+        if args.report:
+            Path(args.report).write_text(
+                "# Model drift check failed\n\n"
+                f"- Generated: {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n"
+                f"- Error: `{message}`\n\n"
+                "Both `/v1/models` endpoints require their product API key. "
+                "Set `TIANGANG_API_KEY` and `TIANGANG_TOKEN_PLAN_KEY` "
+                "(or pass `--token-api-key` / `--token-plan-key`).\n",
+                encoding="utf-8",
+            )
+        return 2
+
     data = load_catalog(catalog_path)
     try:
-        api_models = fetch_models(data["endpoints"]["token-api"], args.timeout)
-        plan_models = fetch_models(data["endpoints"]["token-plan"], args.timeout)
+        api_models = fetch_models(data["endpoints"]["token-api"], args.timeout, api_key)
+        plan_models = fetch_models(data["endpoints"]["token-plan"], args.timeout, plan_key)
     except (requests.RequestException, ValueError) as error:
         message = f"failed to fetch live model lists: {error}"
         print(message, file=sys.stderr)

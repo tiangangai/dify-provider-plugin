@@ -14,8 +14,8 @@ class TiangangProvider(oai_compat_provider.OAICompatProvider):
     def validate_provider_credentials(self, credentials: dict[str, Any]) -> None:
         """Validate provider credentials by making a minimal API call.
 
-        Uses a lightweight chat completion against a stable, long-available model
-        (qwen3.8-27b works for both Token API and Token Plan endpoints).
+        Uses a lightweight chat completion against a model available on both
+        current Token API and Token Plan endpoints (`kimi-k3.1-pro`).
         """
         api_key = credentials.get("api_key", "")
         base_url = credentials.get("endpoint_url", "")
@@ -33,7 +33,7 @@ class TiangangProvider(oai_compat_provider.OAICompatProvider):
 
         # Use a cheap, always-on model for validation — avoid premium flagship
         payload = {
-            "model": "qwen3.8-27b",
+            "model": "kimi-k3.1-pro",
             "messages": [{"role": "user", "content": "hi"}],
             "max_tokens": 1,
         }
@@ -70,7 +70,7 @@ class TiangangProvider(oai_compat_provider.OAICompatProvider):
                 f"Base URL not found (404). Please check the endpoint. Got: {base_url}"
             )
         elif resp.status_code == 400 and "model" in str(detail).lower():
-            # Fallback: qwen3.8-27b not available on this endpoint
+            # Fallback: kimi-k3.1-pro not available on this endpoint
             # Try minimax-m2.5 as a second attempt
             return self._validate_with_fallback(credentials, base_url, api_key)
         else:
@@ -81,7 +81,7 @@ class TiangangProvider(oai_compat_provider.OAICompatProvider):
     def _validate_with_fallback(
         self, credentials: dict[str, Any], base_url: str, api_key: str
     ) -> None:
-        """Fallback validation using minimax-m2.5 if qwen3.8-27b isn't available."""
+        """Fallback validation using minimax-m2.5 if kimi-k3.1-pro isn't available."""
         payload = {
             "model": "minimax-m2.5",
             "messages": [{"role": "user", "content": "hi"}],

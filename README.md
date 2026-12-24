@@ -22,12 +22,12 @@ Only models with publicly available weights are included in this plugin.
 | deepseek-v4-flash | 1M | — | ✅ | — |
 | deepseek-v4-flash-0731 | 1M | — | ✅ | — |
 | deepseek-v4.1-flash | 1M | ✅ | ✅ | — |
-| deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ | ✅ |
-| qwen3.8-27b | 1M | ✅ | ✅ | ✅ |
-| glm-5.3 | 1M | — | ✅ | ✅ |
+| deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ | — |
+| deepseek-v4.1-flash-1214 | 1M | ✅ | ✅ | ✅ |
+| glm-5.3 | 1M | — | ✅ | — |
 | glm-5.3-flash | 1M | ✅ | ✅ | — |
 | glm-5.2 | 1M | — | ✅ | — |
-| minimax-m2.5 | 1M | — | ✅ | ✅ |
+| minimax-m2.5 | 1M | — | ✅ | — |
 
 ## API Endpoints
 
@@ -38,8 +38,11 @@ Tiangang AI offers two products — choose the one you subscribed to:
 | **Token API** (pay-per-call) | `https://api.tiangangaitp.com/v1` |
 | **Token Plan** (subscription) | `https://token-plan.tiangangaitp.com/v1` |
 
-Token Plan currently supports only: `kimi-k3.1-pro`, `deepseek-v4.1-flash-1017`, `qwen3.8-27b`, `glm-5.3` and `minimax-m2.5`.
-All other listed models are available through Token API only.
+As of 2026-12-24, Token Plan includes `glm-5.4`, `MiniMax-M4`, `kimi-k3.1-pro`,
+`deepseek-v4.1-flash-1214` and `qwen4-max`. Among the 14 open-weight models in
+this plugin, only `kimi-k3.1-pro` and `deepseek-v4.1-flash-1214` are available
+through Token Plan; the rest require Token API. The other three Token Plan
+models are outside this plugin's open-weight catalog.
 
 ## Fallback and retries
 
@@ -105,11 +108,13 @@ python3 scripts/validate_model_catalog.py
 # Static and unit tests (no network, no API key)
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests -v
 
-# Live API tests (requires TIANGANG_API_KEY)
-python3 -m unittest discover -s tests -p "test_live_api.py" -v
+# Live API tests (requires TIANGANG_API_KEY; Token Plan tests also need TIANGANG_TOKEN_PLAN_KEY)
+TIANGANG_API_KEY=... TIANGANG_TOKEN_PLAN_KEY=... \
+  python3 -m unittest discover -s tests -p "test_live_api.py" -v
 
-# Compare the live model list with the catalog
-python3 scripts/check_model_drift.py
+# Compare the live model lists with the catalog (both /v1/models endpoints require keys)
+TIANGANG_API_KEY=... TIANGANG_TOKEN_PLAN_KEY=... \
+  python3 scripts/check_model_drift.py
 
 # Build dist/tiangang-ai-<version>.difypkg
 ./scripts/package.sh

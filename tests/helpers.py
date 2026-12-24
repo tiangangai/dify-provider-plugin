@@ -34,7 +34,7 @@ EXPECTED_LLM = {
     "deepseek-v4-flash-0731",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
-    "qwen3.8-27b",
+    "deepseek-v4.1-flash-1214",
     "glm-5.3",
     "glm-5.3-flash",
     "glm-5.2",
@@ -47,16 +47,13 @@ EXPECTED_VISION = {
     "kimi-k2.6",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
-    "qwen3.8-27b",
+    "deepseek-v4.1-flash-1214",
     "glm-5.3-flash",
 }
 
 EXPECTED_TOKEN_PLAN = {
     "kimi-k3.1-pro",
-    "deepseek-v4.1-flash-1017",
-    "qwen3.8-27b",
-    "glm-5.3",
-    "minimax-m2.5",
+    "deepseek-v4.1-flash-1214",
 }
 
 FORBIDDEN_PACKAGE_PATTERNS = (

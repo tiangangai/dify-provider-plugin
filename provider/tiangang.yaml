@@ -5,16 +5,17 @@ label:
 description:
   en_US: |
     Tiangang AI is China's leading third-party AI industry platform.
-    Access 14 open-weight LLMs from Kimi, DeepSeek, Qwen, GLM, MiniMax.
+    Access 14 open-weight LLMs from Kimi, DeepSeek, GLM, MiniMax.
     All 14 models are available via Token API (pay-per-call).
-    Token Plan (subscription) currently serves five models: glm-5.3, minimax-m2.5,
-    kimi-k3.1-pro, deepseek-v4.1-flash-1017 and qwen3.8-27b.
+    Token Plan (subscription) currently serves kimi-k3.1-pro and
+    deepseek-v4.1-flash-1214 among this plugin's open-weight models; the other
+    listed models use Token API.
     Every model also supports an optional fallback model and retry limit.
   zh_Hans: |
     天罡智算是国内领先的开放第三方 AI 产业生态市场。
-    预置 14 款开放权重前沿大模型（Kimi、DeepSeek、Qwen、GLM、MiniMax）。
+    预置 14 款开放权重前沿大模型（Kimi、DeepSeek、GLM、MiniMax）。
     14 款模型均支持 Token API（按量计费）；Token Plan（套餐订阅）目前支持
-    glm-5.3、minimax-m2.5、kimi-k3.1-pro、deepseek-v4.1-flash-1017、qwen3.8-27b。
+    kimi-k3.1-pro、deepseek-v4.1-flash-1214；其余列出的模型使用 Token API。
     每个模型还可选配备用模型和最大重试次数。
 
 icon_small:
@@ -69,14 +70,15 @@ provider_credential_schema:
           Token API: https://api.tiangangaitp.com/v1
           Token Plan: https://token-plan.tiangangaitp.com/v1
           Choose according to which Tiangang product you subscribed to.
-          Token Plan currently serves only: glm-5.3, minimax-m2.5, kimi-k3.1-pro,
-          deepseek-v4.1-flash-1017, qwen3.8-27b.
+          Token Plan currently serves kimi-k3.1-pro and
+          deepseek-v4.1-flash-1214 among this plugin's open-weight models.
+          Other models in this catalog use Token API.
         zh_Hans: |
           Token API: https://api.tiangangaitp.com/v1
           Token Plan: https://token-plan.tiangangaitp.com/v1
           根据您购买的天罡产品选择对应的端点。
-          Token Plan 目前仅支持：glm-5.3、minimax-m2.5、kimi-k3.1-pro、
-          deepseek-v4.1-flash-1017、qwen3.8-27b。
+          Token Plan 在本插件的开放权重目录中目前支持 kimi-k3.1-pro、
+          deepseek-v4.1-flash-1214；其余模型使用 Token API。
 
 # Customizable-model: allow users to add any Tiangang model ID (e.g. newly
 # released models not yet in the predefined list) with a parameter template
@@ -110,8 +112,8 @@ model_credential_schema:
         en_US: "https://api.tiangangaitp.com/v1"
         zh_Hans: "https://api.tiangangaitp.com/v1"
       help:
-        en_US: "Token Plan: https://token-plan.tiangangaitp.com/v1 (currently serves only glm-5.3, minimax-m2.5, kimi-k3.1-pro, deepseek-v4.1-flash-1017 and qwen3.8-27b)"
-        zh_Hans: "Token Plan 套餐: https://token-plan.tiangangaitp.com/v1（目前仅支持 glm-5.3、minimax-m2.5、kimi-k3.1-pro、deepseek-v4.1-flash-1017、qwen3.8-27b）"
+        en_US: "Token Plan: https://token-plan.tiangangaitp.com/v1 (currently serves kimi-k3.1-pro and deepseek-v4.1-flash-1214 among this plugin's open-weight models)"
+        zh_Hans: "Token Plan 套餐: https://token-plan.tiangangaitp.com/v1（在本插件的开放权重目录中目前支持 kimi-k3.1-pro 和 deepseek-v4.1-flash-1214）"
     - variable: mode
       label:
         en_US: Completion Mode

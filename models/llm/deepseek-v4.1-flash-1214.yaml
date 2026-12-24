@@ -1,4 +1,4 @@
-model: qwen3.8-27b
+model: deepseek-v4.1-flash-1214
 model_type: llm
 model_properties:
   mode: chat
@@ -8,8 +8,8 @@ features:
   - tool-call
   - vision
 label:
-  en_US: Qwen3.8 27B
-  zh_Hans: 通义千问3.8 27B
+  en_US: DeepSeek V4.1 Flash 1214
+  zh_Hans: DeepSeek V4.1 Flash 1214
 
 parameter_rules:
   - name: fallback_model
