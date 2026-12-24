@@ -1,5 +1,8 @@
 # Marketplace Submission Checklist — tiangang-ai 0.1.0
 
+> Historical checklist for the 0.1.0 launch. The current 0.1.1 submission
+> notes are in `.github/marketplace/pr-body-0.1.1.md`.
+
 Status as of 2026-12-17: the package is built and passes all local Marketplace
 validators. The legal entity and official catalog links in
 [`docs/MODEL_LICENSES.md`](MODEL_LICENSES.md) are filled in, and the GitHub

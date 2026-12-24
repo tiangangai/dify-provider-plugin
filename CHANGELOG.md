@@ -2,7 +2,7 @@
 
 All notable changes to the Dify plugin are documented here.
 
-## Unreleased
+## 0.1.1 — 2026-12-24
 
 - Fix model-drift checks: `/v1/models` now requires the Token API and Token Plan
   keys; the monitoring workflow reads both from GitHub Actions secrets.

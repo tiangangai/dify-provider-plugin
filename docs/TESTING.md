@@ -1,8 +1,8 @@
 # 天罡智算 Dify 插件测试方案
 
-被测对象：`tiangang-ai` v0.1.0（仓库根目录即插件包根）
+被测对象：`tiangang-ai` v0.1.1（仓库根目录即插件包根）
 
-当前模型目录：**14 个开放权重 LLM**；v0.1.0 不提供 Embedding / Rerank 模型，也不包含闭源模型。
+当前模型目录：**14 个开放权重 LLM**；v0.1.1 不提供 Embedding / Rerank 模型，也不包含闭源模型。
 
 测试环境：macOS / Python 3.12 / dify-plugin 0.10.x / Dify 1.x
 
@@ -131,7 +131,7 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 | E2E-10 | 卸载重装/升级 | 凭证与模型列表恢复 |
 | E2E-11 | fallback 参数 | Model Settings 显示 Fallback model / Max retries；Token Plan 下 Kimi K3 使用 `fallback_model=kimi-k3.1-pro` 可正常回答 |
 
-## 当前版本回归结果（2026-12-17）
+## 0.1.1 回归结果（2026-12-24）
 
 ```bash
 python3 scripts/validate_model_catalog.py
@@ -141,15 +141,15 @@ TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests
 # Ran 68 tests — OK (skipped=14，网络/实时/预构建包相关用例按环境跳过)
 
 python3 ../toolkit/validator/validate-difypkg.py \
-  dist/tiangang-ai-0.1.0.difypkg --toolkit-dir ../toolkit \
+  dist/tiangang-ai-0.1.1.difypkg --toolkit-dir ../toolkit \
   --output-dir ./validation-report \
-  --pr-body-file .github/marketplace/pr-body-0.1.0.md
+  --pr-body-file .github/marketplace/pr-body-0.1.1.md
 # Blocking failures: 0
 ```
 
-打包产物（`dist/tiangang-ai-0.1.0.difypkg`）：29 个文件，约 40.0 KB，含 14 个模型 yaml + `_position.yaml` + `models/llm/recovery.py`，不含 Embedding / Rerank，也不含缓存、虚拟环境或密钥。
+打包产物（`dist/tiangang-ai-0.1.1.difypkg`）：29 个文件，40,443 bytes，含 14 个模型 yaml + `_position.yaml` + `models/llm/recovery.py`，不含 Embedding / Rerank，也不含缓存、虚拟环境或密钥。
 
-### 上游 live API 回归（2026-12-15）
+### 上游 live API 回归（2026-12-24）
 
 ```bash
 TIANGANG_API_KEY=<Token API key> TIANGANG_TOKEN_PLAN_KEY=<Token Plan key> \
@@ -158,9 +158,9 @@ TIANGANG_LIVE_MODELS=all TIANGANG_VISION_TEST=1 \
 # Ran 14 tests — OK
 ```
 
-结果：Token API / Token Plan 契约、14 个模型可达性、非流式与流式 chat、工具调用、参数透传、非法 Key/模型、视觉输入均通过；Token Plan 5 个模型均通过 chat 契约测试；LV-10 通过真实 Token Plan 401 触发 fallback，并在流式与非流式下成功返回 `kimi-k3.1-pro` 的结果。线上新增的 `MiniMax-M4` 不在当前确认清单中，未收录。
+结果：Token API / Token Plan 契约、14 个模型可达性、非流式与流式 chat、工具调用、参数透传、非法 Key/模型、视觉输入均通过；Token Plan 目录模型 `kimi-k3.1-pro`、`deepseek-v4.1-flash-1214` 通过 chat 契约测试；LV-10 通过真实 Token Plan 401 触发 fallback，并在流式与非流式下成功返回 `kimi-k3.1-pro` 的结果。
 
-### Dify Community 1.20.0 端到端实测（2026-12-15）
+### Dify Community 1.20.0 端到端实测（0.1.0，2026-12-15；0.1.1 未在 Dify 中重跑）
 
 在自建 Dify Community 1.20.0 测试工作区完成：
 

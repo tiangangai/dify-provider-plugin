@@ -2,6 +2,12 @@
 
 让天罡智算的前沿模型阵容直接出现在您的 Dify 工作区里——无需手动配置通用 OpenAI 端点。
 
+## 0.1.1 新变化
+
+- 下线 `qwen3.8-27b`，替换为 `deepseek-v4.1-flash-1214`（1M 上下文、工具调用、视觉）。
+- 在 14 款目录模型中，Token Plan 目前支持 `kimi-k3.1-pro` 和 `deepseek-v4.1-flash-1214`，其余使用 Token API。
+- 凭证验证改用 `kimi-k3.1-pro`。
+
 ## 什么是天罡智算？
 
 天罡智算是国内领先的开放第三方 AI 产业生态市场，聚合 Kimi、DeepSeek、通义千问、GLM、MiniMax 等国内外顶级大模型，通过统一的 OpenAI 兼容协议对外提供 API 服务。

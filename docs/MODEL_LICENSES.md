@@ -1,7 +1,7 @@
 # Third-Party Model Supply & Authorization
 
 This document explains the provenance and authorization of the third-party models
-listed in this plugin, as required for Dify Marketplace review. v0.1.0 includes
+listed in this plugin, as required for Dify Marketplace review. v0.1.1 includes
 **only models with publicly available weights**; no closed-source models are
 listed.
 
@@ -43,7 +43,7 @@ Upstream model provider          Tiangang AI platform              This plugin /
   consumer service.
 - **Third-party models and source availability**: Third-party models are
   referenced and routed by model name and ID only; the plugin contains no vendor
-  model weights, model code or other vendor assets. Every model in v0.1.0 has
+  model weights, model code or other vendor assets. Every model in v0.1.1 has
   publicly downloadable weights under the license listed below. No closed-source
   models are included in this release.
 - **Trademarks**: model names (Kimi, DeepSeek, Qwen, GLM, MiniMax) belong to their
@@ -54,7 +54,7 @@ Upstream model provider          Tiangang AI platform              This plugin /
   `network.domains`). No traffic reaches upstream vendors except through
   Tiangang's platform.
 
-## Model families included in v0.1.0
+## Model families included in v0.1.1
 
 | Family | Upstream owner | Models in this plugin | Delivery channel |
 |---|---|---|---|
@@ -67,9 +67,9 @@ As of 2026-12-24, among the models in this plugin, Token Plan serves
 `kimi-k3.1-pro` and `deepseek-v4.1-flash-1214`; all other listed models are
 available through Token API only.
 
-## Open-weight models in v0.1.0
+## Open-weight models in v0.1.1
 
-All model IDs in v0.1.0 have publicly downloadable weights from the upstream
+All model IDs in v0.1.1 have publicly downloadable weights from the upstream
 owner. Licenses vary and several are custom licenses rather than OSI-approved
 licenses:
 
