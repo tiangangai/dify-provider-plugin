@@ -1,14 +1,16 @@
 version: 1
-updated_at: "2026-12-15"
+updated_at: "2026-12-24"
 
 # Source of truth for Tiangang MaaS models exposed by our integrations.
 # Keep this file in sync with the plugin model declarations; the test suite
 # fails when the two drift apart.
 # v0.1.0 publishes only the 14 models confirmed by the product owner as
 # open-weight (publicly downloadable weights). Do not add closed-source models.
-# Token Plan currently serves only five of them; the public Token Plan
-# /models list is not subscription-scoped, so endpoint availability here
-# follows the published Token Plan model list.
+# Token Plan entitlement was re-verified on 2026-12-24. The authenticated
+# Token Plan /models list matches the subscription: among the 14 active models,
+# only kimi-k3.1-pro is currently served on Token Plan. The other active models
+# are Token API only. New Token Plan models outside this catalog still need a
+# separate open-weight review.
 endpoints:
   token-api: "https://api.tiangangaitp.com/v1"
   token-plan: "https://token-plan.tiangangaitp.com/v1"
@@ -112,7 +114,7 @@ models:
       zh_Hans: DeepSeek V4.1 Flash 1017
     context_size: 1000000
     features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
     source: "https://api-docs.deepseek.com/quick_start/pricing/"
@@ -125,7 +127,7 @@ models:
       zh_Hans: 通义千问3.8 27B
     context_size: 1000000
     features: [tool-call, vision]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -137,7 +139,7 @@ models:
       zh_Hans: GLM 5.3
     context_size: 1000000
     features: [tool-call]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 
@@ -171,7 +173,7 @@ models:
       zh_Hans: MiniMax M2.5
     context_size: 1000000
     features: [tool-call]
-    endpoints: [token-api, token-plan]
+    endpoints: [token-api]
     status: active
     verified_at: "2026-12-10"
 

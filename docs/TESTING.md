@@ -14,7 +14,7 @@
 |---|---|---|---|
 | A 静态与打包 | manifest、provider、模型 yaml、包内容合规 | 自动执行 | 0 |
 | B 单元测试 | 凭证增强、凭证校验分支（Mock HTTP） | 自动执行 | 0 |
-| C 线上契约 | 天罡 `/v1/models` 与预置清单一致性 | 自动执行 | 0（接口免 Key） |
+| C 线上契约 | 天罡 `/v1/models` 与预置清单一致性 | 自动执行（需要两个 API Key） | 0 |
 | D 线上推理 | chat/流式/工具调用/视觉/14 模型冒烟 | 需要测试 Key | 少量积分 |
 | E Dify 端到端 | 安装、配 Key、模型列表、对话、Agent、视觉 | 需人工配合 | 按对话量 |
 
@@ -23,7 +23,7 @@
 ```bash
 cd <repo-root>
 
-# A + B + C（无需 Key）
+# A + B（无需 Key；跳过网络用例）
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests -v
 
 # D（需要测试 Key；默认只测 1 个模型，max_tokens=8，控制成本）
@@ -38,7 +38,8 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 可选环境变量：
 
 - `TIANGANG_BASE_URL`：默认 `https://api.tiangangaitp.com/v1`
-- `TIANGANG_TOKEN_PLAN_KEY`：提供后追加 Token Plan 端点测试
+- `TIANGANG_API_KEY`：Token API 推理与 Token API `/v1/models` 契约测试所需
+- `TIANGANG_TOKEN_PLAN_KEY`：Token Plan `/v1/models` 契约测试与 Token Plan 推理测试所需
 - `TIANGANG_VISION_TEST=1`：启用视觉测试（会发送一张极小 PNG）
 - `TIANGANG_SKIP_NETWORK=1`：跳过所有网络用例，只跑 A/B 与本地打包检查
 
@@ -88,14 +89,15 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 | UT-14 | 凭证校验请求成本 | 使用轻量模型、`max_tokens=1` |
 | UT-15 | fallback / retry 参数与错误分类 | 插件参数不发送上游；429/5xx/连接失败重试，404 与 Token Plan 401 走 fallback，400/401/413/422/读超时不重试 |
 | UT-16 | fallback / retry 行为（`test_recovery.py`，13 项） | 重试成功、重试耗尽后 fallback、流式已输出不回退、工具/视觉/上下文不兼容时跳过、fallback 参数与凭证正确 |
+| UT-17 | model-drift 鉴权（`test_drift.py`，2 项） | `fetch_models` 带 Bearer；缺 Key 时写出失败报告且不发请求 |
 
-### C. 线上契约（自动，免 Key）
+### C. 线上契约（自动，需要两个产品 API Key）
 
 | ID | 用例 | 预期 |
 |---|---|---|
 | API-01 | 两端点 `/v1/models` 可访问 | HTTP 200，JSON 含 `data[]` |
 | API-02 | 14 个预置 LLM 在 Token API 存在 | 全部命中 |
-| API-03 | Token Plan 支持的 5 个模型在 Token Plan 存在 | 全部命中（glm-5.3、minimax-m2.5、kimi-k3.1-pro、deepseek-v4.1-flash-1017、qwen3.8-27b） |
+| API-03 | Token Plan 当前支持的目录模型在 Token Plan 存在 | 全部命中（目前为 kimi-k3.1-pro；2026-12-24 实测） |
 | API-04 | 新模型漂移报告 | 输出线上新增且不在目录 / ignored 列表中的模型 |
 
 ### D. 线上推理（需要 Key，默认最小成本）
@@ -136,7 +138,7 @@ python3 scripts/validate_model_catalog.py
 # Catalog OK: 14 models (14 llm), 14 ignored entries
 
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests
-# Ran 66 tests — OK (skipped=14，网络/实时/预构建包相关用例按环境跳过)
+# Ran 68 tests — OK (skipped=14，网络/实时/预构建包相关用例按环境跳过)
 
 python3 ../toolkit/validator/validate-difypkg.py \
   dist/tiangang-ai-0.1.0.difypkg --toolkit-dir ../toolkit \
@@ -177,6 +179,6 @@ Dify Cloud 未测试；自定义模型路径未做端到端测试。
 ### 已知限制
 
 - Dify Cloud 未测试；2026-12-10 的 Dify 1.17.1 记录对应旧的 22 模型版本，已被本次 14 模型版本的 Dify 1.20.0 结果取代。
-- Token Plan 目前仅支持 5 个模型（三个套餐档位相同）；其余模型使用 Token API。模型目录的 `endpoints` 已按此标注。
+- Token Plan 的可用模型在 2026-12-24 已变化；在本插件 14 款开放权重模型中，目前仅 `kimi-k3.1-pro` 属于 Token Plan，其余使用 Token API。模型目录的 `endpoints` 已按此标注。新的 Token Plan 还列有本插件目录之外的模型。
 - Dify 中的自定义模型路径尚未做端到端验证。
 - Fallback / retry 参数仅对 14 个预定义模型提供；自定义模型路径没有这两个参数。重试使用固定 0.5/1/2 秒退避，不读取服务器的 `Retry-After`；流式已输出后不重试、不回退。

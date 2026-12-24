@@ -22,12 +22,12 @@
 | deepseek-v4-flash | 1M | — | ✅ | — |
 | deepseek-v4-flash-0731 | 1M | — | ✅ | — |
 | deepseek-v4.1-flash | 1M | ✅ | ✅ | — |
-| deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ | ✅ |
-| qwen3.8-27b | 1M | ✅ | ✅ | ✅ |
-| glm-5.3 | 1M | — | ✅ | ✅ |
+| deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ | — |
+| qwen3.8-27b | 1M | ✅ | ✅ | — |
+| glm-5.3 | 1M | — | ✅ | — |
 | glm-5.3-flash | 1M | ✅ | ✅ | — |
 | glm-5.2 | 1M | — | ✅ | — |
-| minimax-m2.5 | 1M | — | ✅ | ✅ |
+| minimax-m2.5 | 1M | — | ✅ | — |
 
 ## API 端点
 
@@ -38,8 +38,9 @@
 | **Token API**（按量计费） | `https://api.tiangangaitp.com/v1` |
 | **Token Plan**（套餐订阅） | `https://token-plan.tiangangaitp.com/v1` |
 
-Token Plan 目前仅支持：`kimi-k3.1-pro`、`deepseek-v4.1-flash-1017`、`qwen3.8-27b`、`glm-5.3`、`minimax-m2.5`。
-其余列出的模型仅可通过 Token API 使用。
+截至 2026-12-24，在本插件收录的 14 款开放权重模型中，Token Plan 仅支持
+`kimi-k3.1-pro`；其余列出的模型仅可通过 Token API 使用。Token Plan 的订阅列表
+还包含本插件开放权重目录之外的其他新模型。
 
 ## 备用模型与重试
 
