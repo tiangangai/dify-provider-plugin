@@ -59,13 +59,13 @@ Upstream model provider          Tiangang AI platform              This plugin /
 | Family | Upstream owner | Models in this plugin | Delivery channel |
 |---|---|---|---|
 | Kimi | Moonshot AI | kimi-k3, kimi-k3.1-pro, kimi-k2.6 | Tiangang API |
-| DeepSeek | DeepSeek / 深度求索 | deepseek-v4-pro(-0813), deepseek-v4-flash(-0731), deepseek-v4.1-flash(-1017) | Tiangang API |
-| Qwen | Alibaba Cloud | qwen3.8-27b | Tiangang API |
+| DeepSeek | DeepSeek / 深度求索 | deepseek-v4-pro(-0813), deepseek-v4-flash(-0731), deepseek-v4.1-flash(-1017, -1214) | Tiangang API |
 | GLM | Zhipu AI | glm-5.3, glm-5.3-flash, glm-5.2 | Tiangang API |
 | MiniMax | MiniMax | minimax-m2.5 | Tiangang API |
 
-As of 2026-12-24, among the models in this plugin, Token Plan serves only
-`kimi-k3.1-pro`; all other listed models are available through Token API only.
+As of 2026-12-24, among the models in this plugin, Token Plan serves
+`kimi-k3.1-pro` and `deepseek-v4.1-flash-1214`; all other listed models are
+available through Token API only.
 
 ## Open-weight models in v0.1.0
 
@@ -78,8 +78,7 @@ licenses:
 | `kimi-k3` | Moonshot AI | Kimi K3 License (open weights) |
 | `kimi-k3.1-pro` | Moonshot AI | Kimi K3.1 Pro License |
 | `kimi-k2.6` | Moonshot AI | open weights |
-| `deepseek-v4-pro(-0813)`, `deepseek-v4-flash(-0731)`, `deepseek-v4.1-flash(-1017)` | DeepSeek | MIT |
-| `qwen3.8-27b` | Alibaba Cloud | Apache 2.0 |
+| `deepseek-v4-pro(-0813)`, `deepseek-v4-flash(-0731)`, `deepseek-v4.1-flash(-1017, -1214)` | DeepSeek | MIT |
 | `glm-5.3`, `glm-5.3-flash` | Zhipu AI | open weights (see model repos for license) |
 | `glm-5.2` | Zhipu AI | MIT |
 | `minimax-m2.5` | MiniMax | MiniMax Model License (modified MIT) |

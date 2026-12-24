@@ -30,7 +30,7 @@ API_BASE = os.environ.get("TIANGANG_BASE_URL", "https://api.tiangangaitp.com/v1"
 PLAN_BASE = "https://token-plan.tiangangaitp.com/v1"
 API_KEY = os.environ.get("TIANGANG_API_KEY")
 PLAN_KEY = os.environ.get("TIANGANG_TOKEN_PLAN_KEY")
-DEFAULT_MODEL = os.environ.get("TIANGANG_LIVE_MODEL", "qwen3.8-27b")
+DEFAULT_MODEL = os.environ.get("TIANGANG_LIVE_MODEL", "deepseek-v4-flash")
 LIVE_MODELS = os.environ.get("TIANGANG_LIVE_MODELS", DEFAULT_MODEL)
 
 

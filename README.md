@@ -23,7 +23,7 @@ Only models with publicly available weights are included in this plugin.
 | deepseek-v4-flash-0731 | 1M | — | ✅ | — |
 | deepseek-v4.1-flash | 1M | ✅ | ✅ | — |
 | deepseek-v4.1-flash-1017 | 1M | ✅ | ✅ | — |
-| qwen3.8-27b | 1M | ✅ | ✅ | — |
+| deepseek-v4.1-flash-1214 | 1M | ✅ | ✅ | ✅ |
 | glm-5.3 | 1M | — | ✅ | — |
 | glm-5.3-flash | 1M | ✅ | ✅ | — |
 | glm-5.2 | 1M | — | ✅ | — |
@@ -38,10 +38,11 @@ Tiangang AI offers two products — choose the one you subscribed to:
 | **Token API** (pay-per-call) | `https://api.tiangangaitp.com/v1` |
 | **Token Plan** (subscription) | `https://token-plan.tiangangaitp.com/v1` |
 
-As of 2026-12-24, Token Plan serves only `kimi-k3.1-pro` among the 14 open-weight
-models in this plugin. All other listed models are available through Token API
-only. The Token Plan subscription list also includes models outside this
-open-weight catalog.
+As of 2026-12-24, Token Plan includes `glm-5.4`, `MiniMax-M4`, `kimi-k3.1-pro`,
+`deepseek-v4.1-flash-1214` and `qwen4-max`. Among the 14 open-weight models in
+this plugin, only `kimi-k3.1-pro` and `deepseek-v4.1-flash-1214` are available
+through Token Plan; the rest require Token API. The other three Token Plan
+models are outside this plugin's open-weight catalog.
 
 ## Fallback and retries
 

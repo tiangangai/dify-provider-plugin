@@ -43,7 +43,7 @@ store retry counters, prompts or responses.
 
 ## Vision / Multimodal models
 
-Models with vision capability (kimi-k3, kimi-k3.1-pro, kimi-k2.6, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, qwen3.8-27b, glm-5.3-flash) accept user-uploaded images as part of the chat message. These images are forwarded to Tiangang's API as base64 or URL data, exactly as Dify provides them. The plugin does not modify, compress, or store them.
+Models with vision capability (kimi-k3, kimi-k3.1-pro, kimi-k2.6, deepseek-v4.1-flash, deepseek-v4.1-flash-1017, deepseek-v4.1-flash-1214, glm-5.3-flash) accept user-uploaded images as part of the chat message. These images are forwarded to Tiangang's API as base64 or URL data, exactly as Dify provides them. The plugin does not modify, compress, or store them.
 
 ## Contact
 

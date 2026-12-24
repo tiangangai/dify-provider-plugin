@@ -27,7 +27,7 @@ cd <repo-root>
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests -v
 
 # D（需要测试 Key；默认只测 1 个模型，max_tokens=8，控制成本）
-TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=qwen3.8-27b \
+TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=deepseek-v4-flash \
   python3 -m unittest discover -s tests -p "test_live_api.py" -v
 
 # D 全量模型冒烟（14 个模型各 1 次，max_tokens=8）
@@ -97,7 +97,7 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 |---|---|---|
 | API-01 | 两端点 `/v1/models` 可访问 | HTTP 200，JSON 含 `data[]` |
 | API-02 | 14 个预置 LLM 在 Token API 存在 | 全部命中 |
-| API-03 | Token Plan 当前支持的目录模型在 Token Plan 存在 | 全部命中（目前为 kimi-k3.1-pro；2026-12-24 实测） |
+| API-03 | Token Plan 当前支持的目录模型在 Token Plan 存在 | 全部命中（kimi-k3.1-pro、deepseek-v4.1-flash-1214；2026-12-24 实测） |
 | API-04 | 新模型漂移报告 | 输出线上新增且不在目录 / ignored 列表中的模型 |
 
 ### D. 线上推理（需要 Key，默认最小成本）
@@ -135,7 +135,7 @@ TIANGANG_API_KEY=sk-xxx TIANGANG_LIVE_MODELS=all \
 
 ```bash
 python3 scripts/validate_model_catalog.py
-# Catalog OK: 14 models (14 llm), 14 ignored entries
+# Catalog OK: 14 models (14 llm), 15 ignored entries
 
 TIANGANG_SKIP_NETWORK=1 python3 -m unittest discover -s tests
 # Ran 68 tests — OK (skipped=14，网络/实时/预构建包相关用例按环境跳过)
@@ -179,6 +179,6 @@ Dify Cloud 未测试；自定义模型路径未做端到端测试。
 ### 已知限制
 
 - Dify Cloud 未测试；2026-12-10 的 Dify 1.17.1 记录对应旧的 22 模型版本，已被本次 14 模型版本的 Dify 1.20.0 结果取代。
-- Token Plan 的可用模型在 2026-12-24 已变化；在本插件 14 款开放权重模型中，目前仅 `kimi-k3.1-pro` 属于 Token Plan，其余使用 Token API。模型目录的 `endpoints` 已按此标注。新的 Token Plan 还列有本插件目录之外的模型。
+- Token Plan 的可用模型在 2026-12-24 已变化；在本插件 14 款开放权重模型中，目前 `kimi-k3.1-pro` 和 `deepseek-v4.1-flash-1214` 属于 Token Plan，其余使用 Token API。模型目录的 `endpoints` 已按此标注。新的 Token Plan 还列有本插件目录之外的模型。
 - Dify 中的自定义模型路径尚未做端到端验证。
 - Fallback / retry 参数仅对 14 个预定义模型提供；自定义模型路径没有这两个参数。重试使用固定 0.5/1/2 秒退避，不读取服务器的 `Retry-After`；流式已输出后不重试、不回退。

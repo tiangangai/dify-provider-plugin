@@ -120,7 +120,7 @@ class TestProviderValidation(unittest.TestCase):
             {"api_key": "k", "endpoint_url": "https://e/v1"}
         )
         self.assertEqual(post.call_count, 2)
-        self.assertEqual(post.call_args_list[0].kwargs["json"]["model"], "qwen3.8-27b")
+        self.assertEqual(post.call_args_list[0].kwargs["json"]["model"], "kimi-k3.1-pro")
         self.assertEqual(post.call_args_list[1].kwargs["json"]["model"], "minimax-m2.5")
 
     @patch("provider.tiangang.requests.post")
@@ -164,7 +164,7 @@ class TestProviderValidation(unittest.TestCase):
             {"api_key": "k", "endpoint_url": "https://e/v1"}
         )
         payload = post.call_args.kwargs["json"]
-        self.assertEqual(payload["model"], "qwen3.8-27b")
+        self.assertEqual(payload["model"], "kimi-k3.1-pro")
         self.assertEqual(payload["max_tokens"], 1)
 
 

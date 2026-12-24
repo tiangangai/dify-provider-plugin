@@ -7,8 +7,10 @@ All notable changes to the Dify plugin are documented here.
 - Fix model-drift checks: `/v1/models` now requires the Token API and Token Plan
   keys; the monitoring workflow reads both from GitHub Actions secrets.
 - Re-verify Token Plan entitlements: among the plugin's 14 open-weight models,
-  only `kimi-k3.1-pro` is currently served by Token Plan. Other active models
-  use Token API.
+  `kimi-k3.1-pro` and `deepseek-v4.1-flash-1214` are served by Token Plan.
+  Other active models use Token API.
+- Replace offlined `qwen3.8-27b` with `deepseek-v4.1-flash-1214` (tool calling,
+  vision and 1M context verified).
 - Add unit coverage for the drift authentication and missing-key failure path.
 
 ## 0.1.0 — 2026-12-15

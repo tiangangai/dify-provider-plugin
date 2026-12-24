@@ -36,8 +36,8 @@ model-catalog/
 
 The authenticated Token Plan `/v1/models` endpoint returns the models available
 to that subscription (verified 2026-12-24). `endpoints` in this catalog follows
-live chat access: among the active models, only `kimi-k3.1-pro` is currently
-marked with `token-plan`.
+live chat access: among the active models, `kimi-k3.1-pro` and
+`deepseek-v4.1-flash-1214` are currently marked with `token-plan`.
 
 ## Adding a model
 

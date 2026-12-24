@@ -8,9 +8,9 @@ updated_at: "2026-12-24"
 # open-weight (publicly downloadable weights). Do not add closed-source models.
 # Token Plan entitlement was re-verified on 2026-12-24. The authenticated
 # Token Plan /models list matches the subscription: among the 14 active models,
-# only kimi-k3.1-pro is currently served on Token Plan. The other active models
-# are Token API only. New Token Plan models outside this catalog still need a
-# separate open-weight review.
+# kimi-k3.1-pro and deepseek-v4.1-flash-1214 are served on Token Plan. The other
+# active models are Token API only. Token Plan also lists newer models outside
+# this catalog; those still need a separate open-weight review.
 endpoints:
   token-api: "https://api.tiangangaitp.com/v1"
   token-plan: "https://token-plan.tiangangaitp.com/v1"
@@ -119,17 +119,18 @@ models:
     verified_at: "2026-12-10"
     source: "https://api-docs.deepseek.com/quick_start/pricing/"
 
-  # Qwen
-  - id: qwen3.8-27b
+  - id: deepseek-v4.1-flash-1214
     type: llm
     label:
-      en_US: Qwen3.8 27B
-      zh_Hans: 通义千问3.8 27B
+      en_US: DeepSeek V4.1 Flash 1214
+      zh_Hans: DeepSeek V4.1 Flash 1214
     context_size: 1000000
     features: [tool-call, vision]
-    endpoints: [token-api]
+    endpoints: [token-api, token-plan]
     status: active
-    verified_at: "2026-12-10"
+    verified_at: "2026-12-24"
+    source: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+
 
   # GLM
   - id: glm-5.3
@@ -183,6 +184,9 @@ ignored:
   # v0.1.0 publishes only confirmed open-weight LLMs. The IDs below are still
   # served by Tiangang for other integrations but are intentionally excluded
   # from this plugin.
+  - id: qwen3.8-27b
+    category: llm-unavailable
+    reason: "Offline upstream as of 2026-12-24; removed from the plugin. /v1/models still lists it, but chat returns 502/503 (no available provider)."
   - id: kimi-k3.1-pro-highspeed
     category: other
     reason: "Excluded from v0.1.0: not in the product owner's confirmed open-weight list; the K3.1 Pro weights are published, but Highspeed is a separate serving variant."
